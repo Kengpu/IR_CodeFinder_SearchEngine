@@ -10,7 +10,7 @@ export function Layout() {
         <nav aria-label="Main">
           <NavLink to="/" end>Search</NavLink>
           <NavLink to="/evaluation">Evaluation</NavLink>
-          <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">API</a>
+          <a href="/api/docs" target="_blank" rel="noreferrer">API</a>
         </nav>
       </div></header>
       <Outlet />

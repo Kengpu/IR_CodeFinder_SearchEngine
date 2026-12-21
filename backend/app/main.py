@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import os
 from typing import AsyncIterator
 
 from fastapi import FastAPI
@@ -12,6 +13,16 @@ from .api.routes import router
 from .services.search_pipeline import SearchPipeline, build_pipeline
 
 APP_VERSION = "1.0.0"
+
+
+def _cors_origins() -> list[str]:
+    configured = os.environ.get("CODEFINDER_CORS_ORIGINS")
+    if configured is not None:
+        return [origin.strip() for origin in configured.split(",") if origin.strip()]
+    return [
+        "http://localhost:5173", "http://127.0.0.1:5173",
+        "http://localhost:4173", "http://127.0.0.1:4173",
+    ]
 
 
 @asynccontextmanager
@@ -44,10 +55,7 @@ def create_app(pipeline: SearchPipeline | None = None) -> FastAPI:
     # arbitrary cross-origin credentialed requests.
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[
-            "http://localhost:5173", "http://127.0.0.1:5173",
-            "http://localhost:4173", "http://127.0.0.1:4173",
-        ],
+        allow_origins=_cors_origins(),
         allow_credentials=False,
         allow_methods=["GET", "OPTIONS"],
         allow_headers=["*"],

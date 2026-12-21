@@ -266,7 +266,29 @@ npm run build
 npm run preview
 ```
 
-## 8. Run Tests
+## 8. Run with Docker
+
+Docker Compose builds a production React image and a FastAPI image. The backend image includes the checked-in lexical and FAISS artifacts, so deployment does not need to run the crawlers or rebuild the indexes. On first startup, Sentence Transformers may download its model; the `model-cache` volume keeps that download for later restarts. The host needs internet access for this first model download.
+
+1. Install and start Docker Desktop.
+2. From the project root, optionally create `.env` from `.env.example` and set `LLM_API_KEY` for Gemini. The normal search UI does not require an LLM key.
+3. Build and start the services:
+
+```bash
+docker compose up --build -d
+```
+
+Open `http://localhost:8080`. Use `docker compose logs -f backend` to follow backend startup and `docker compose down` to stop the services. To use a different local port, set `CODEFINDER_PORT` in `.env`.
+
+The frontend and API share one origin; Nginx forwards `/api/*` requests to FastAPI. The backend listens only inside the Compose network. AI answers need a reachable LLM provider; for Ollama in another container or host, set `LLM_BASE_URL` to an address reachable from the backend container.
+
+### Deploy the frontend and API separately
+
+For a hosted demo, the frontend can be built on Vercel from the `frontend` directory and the API can be built on Render from the repository root using `render.yaml`. Set Vercel's `VITE_API_ROOT` environment variable to the Render service URL (for example, `https://codefinder-api.onrender.com`). Then set Render's `CODEFINDER_CORS_ORIGINS` to the Vercel site origin (for example, `https://your-project.vercel.app`). Redeploy both services after setting these values.
+
+Render's Free web service sleeps after 15 minutes without traffic and can take about a minute to wake. Its 512 MB RAM limit may be too small for the Python, PyTorch, and transformer model combination; check the Render logs and `/health` after deploy. If startup reports that the service ran out of memory, the full semantic/hybrid backend needs a larger instance. Do not silently present a lexical-only service as the full project.
+
+## 9. Run Tests
 
 ### Backend Tests
 
@@ -305,7 +327,7 @@ There are two non-failing warnings:
 
 Neither warning causes the current test suite to fail.
 
-## 9. Run Evaluation
+## 10. Run Evaluation
 
 Run the evaluation commands from the project root.
 
@@ -343,7 +365,7 @@ The evaluation metrics are produced by actual execution, not generated placehold
 
 **Evaluation limitation:** Current relevance judgments (qrels) are deterministic, corpus-derived seed judgments. They are explicitly identified as not expert human judgments. Independent human assessors are recommended for formal research claims.
 
-## 10. Search Modes
+## 11. Search Modes
 
 CodeFinder supports seven search modes:
 
@@ -368,7 +390,7 @@ Each search result provides:
 
 These details help users understand how the system retrieves and ranks programming solutions.
 
-## 11. Security and Data Handling
+## 12. Security and Data Handling
 
 CodeFinder is designed as a local development and demonstration system.
 
@@ -383,7 +405,7 @@ CodeFinder is designed as a local development and demonstration system.
 
 The current npm installation reports dependency-tree audit findings. No forced dependency upgrades have been applied.
 
-## 12. Honest Limitations
+## 13. Honest Limitations
 
 Although CodeFinder implements multiple retrieval techniques, some limitations remain.
 
@@ -411,7 +433,7 @@ The current seed qrels and anchor-derived queries support reproducible engineeri
 
 Semantic search on CPU and initial model loading can be slower than a production GPU-based vector search service. Actual p95 latency measurements are recorded by the evaluation runner.
 
-## 13. Project Summary
+## 14. Project Summary
 
 CodeFinder demonstrates how different information retrieval techniques can work together to help developers find relevant programming solutions.
 

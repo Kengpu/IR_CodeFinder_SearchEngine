@@ -40,6 +40,8 @@ export function DocumentPage() {
   if (error || !document) return <main className="wrap page">{back}<div className="notice error"><strong>Question unavailable</strong><p>{error || 'This question could not be found.'}</p></div></main>
 
   const labels = document.technologies.filter((name) => name !== document.language)
+  // Crawled documentation pages explain an error; they are not a question and answer.
+  const official = !document.source_site.startsWith('stackoverflow')
   const showError = document.error_message && !document.title.toLowerCase().includes(document.error_message.toLowerCase())
   return (
     <main className="wrap page">
@@ -54,12 +56,12 @@ export function DocumentPage() {
           </p>
           {showError && <code className="console">{document.error_message}</code>}
           <section>
-            <h2>Question</h2>
+            <h2>{official ? 'What it means' : 'Question'}</h2>
             <RichText text={document.description} code={document.code_example} />
           </section>
           <section className="answer">
             <div className="heading-row">
-              <h2>Answer</h2>
+              <h2>{official ? 'How to fix it' : 'Answer'}</h2>
               {document.code_example && <button type="button" className="text-button" onClick={copyCode}>{copied ? 'Copied' : 'Copy code'}</button>}
             </div>
             <RichText text={document.solution} code={document.code_example} />
@@ -67,7 +69,9 @@ export function DocumentPage() {
           <p className="attribution">
             {document.source_author && <>Question by <Author name={document.source_author} url={document.source_author_url} /> ({document.license}). </>}
             {document.answer_author && <>Answer by <Author name={document.answer_author} url={document.answer_author_url} /> ({document.answer_license ?? document.license}). </>}
-            Reuse must keep this attribution and the same licence.
+            {official
+              ? <>From <a href={document.source_url} target="_blank" rel="noreferrer">{document.source_site}</a>, licensed under {document.license}. Text shortened and reformatted.</>
+              : 'Reuse must keep this attribution and the same licence.'}
           </p>
         </article>
         {document.related_errors.length > 0 && (

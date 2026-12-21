@@ -2,9 +2,33 @@
 
 ## Source and collection
 
-The current corpus was collected from Stack Overflow via the documented Stack Exchange API (`https://api.stackexchange.com/2.3`). Queries covered the configured programming-language and technology tags, sorted by votes/activity. Requests include a User-Agent, obey the API's returned `backoff`, and run with a delay. The anonymous API began returning HTTP 429 near the end of the final expansion; the crawler retained collected responses and skipped failed tail batches.
+The corpus holds **3,331 documents**: 2,725 Stack Overflow Q&A documents and 606 crawled documentation pages.
+
+The Stack Overflow part was collected via the documented Stack Exchange API (`https://api.stackexchange.com/2.3`). Queries covered the configured programming-language and technology tags, sorted by votes/activity. Requests include a User-Agent, obey the API's returned `backoff`, and run with a delay. The anonymous API began returning HTTP 429 near the end of the final expansion; the crawler retained collected responses and skipped failed tail batches.
 
 The saved run yielded **2,725 normalized Q&A documents**, from **5,200 collected question bodies and 5,100 answer records**. Each normalized document uses the API's returned canonical question URL; author display names/profile links and `content_license` are retained when present. The solution is the accepted answer when available, otherwise the highest-scored fetched answer. Records without a usable question and answer are dropped.
+
+## Crawled documentation pages
+
+`backend/app/crawler/web_crawler.py` adds official error pages from two sites. Stack Overflow is still collected through its API, never crawled.
+
+| Site | Seed page | Pages fetched | Documents kept | Licence |
+|---|---|---:|---:|---|
+| MDN (`developer.mozilla.org`) | JavaScript error reference | 132 | 131 | CC BY-SA 2.5 |
+| Rust docs (`doc.rust-lang.org`) | Error codes index | 519 | 475 | MIT OR Apache-2.0 |
+
+The crawl is breadth-first from each seed, limited to that site's error pages, to depth 2 and to a page budget. It reads robots.txt first, waits at least 1.5 seconds between requests, honours `Retry-After`, and retries a failed request at most twice. Of 651 pages, 2 are index pages, 42 have no usable fix or explanation, and 1 is a near-duplicate, which leaves 606 documents.
+
+Files in `data/raw/web/`: `pages.jsonl` (every page, status, depth, date), `edges.csv` (every link), `skipped.csv` (every link not followed, with the reason) and `crawl_metadata.json`. The HTML cache is not in Git; running the crawler recreates it. `data/processed/web_graph_report.json` holds PageRank and HITS over the real hyperlinks.
+
+```bash
+cd backend
+python -m app.crawler.web_crawler      # about 20 minutes the first time
+python -m app.crawler.web_extract      # pages -> documents and link graph
+python -m app.crawler.extract          # merge everything into corpus.jsonl
+```
+
+A crawl replaces the saved results, so do not run it with a small `--max-pages` unless that is intended.
 
 ## License and attribution
 
@@ -18,7 +42,7 @@ The API may omit owner information for deleted/unregistered accounts. In that ca
 
 ```bash
 PYTHONPATH=backend python scripts/expand_dataset.py --max-questions 6000
-PYTHONPATH=backend python -c "from app.crawler.extract import build_corpus; print(build_corpus())"
+PYTHONPATH=backend python -m app.crawler.extract
 ```
 
 The crawler is rate-limited; HTTP 429 responses should be respected and retried later rather than bypassed.
@@ -27,15 +51,15 @@ The crawler is rate-limited; HTTP 429 responses should be respected and retried 
 
 - Collection is biased toward highly voted/activity-sorted questions, English text, and configured tags.
 - Error messages are extracted heuristically; only a subset contains a distinct `error_message` field, while the original problem remains in `description`.
-- The corpus covers 19 languages and 28 technologies as inferred from source tags; inferred metadata is not manual annotation.
+- The corpus covers 20 languages and 28 technologies as inferred from source tags; inferred metadata is not manual annotation.
 - The evaluation qrels are deterministic seed judgments anchored to corpus records, not judgments by independent human assessors.
 - Stack Exchange API limits and content terms may change. Recheck current terms/licenses before a new crawl or redistribution.
 
 ## Provenance
 
 - Source endpoint: `https://api.stackexchange.com/2.3`
-- Site: Stack Overflow
-- Raw data: `data/raw/stackexchange_raw.jsonl`, `data/raw/stackexchange_answers.jsonl`
+- Sites: Stack Overflow (API), MDN and Rust docs (crawled)
+- Raw data: `data/raw/stackexchange_raw.jsonl`, `data/raw/stackexchange_answers.jsonl`, `data/raw/web/`
 - Processed data: `data/processed/corpus.jsonl`
 - Statistics: `data/processed/stats.json`
 - License field: per-document `license`

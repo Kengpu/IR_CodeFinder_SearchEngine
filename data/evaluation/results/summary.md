@@ -1,17 +1,17 @@
 # CodeFinder Retrieval Evaluation
 
-Documents: 2725  
+Documents: 3331  
 Queries: 40  
 Judgments: deterministic seed qrels, not expert human judgments.
 
 | Mode | NDCG@10 | MAP | Recall@10 | Mean latency (ms) | p95 latency (ms) |
 |---|---:|---:|---:|---:|---:|
-| tfidf | 0.7107 | 0.3749 | 0.1235 | 79.55 | 89.25 |
-| bm25 | 0.7773 | 0.3765 | 0.1308 | 85.46 | 109.21 |
-| semantic | 0.8117 | 0.4612 | 0.1501 | 38.91 | 53.36 |
-| hybrid_rrf | 0.8292 | 0.4577 | 0.1541 | 130.24 | 179.75 |
-| hybrid_weighted | 0.8351 | 0.4782 | 0.1537 | 131.39 | 145.76 |
-| hybrid_prf | 0.7995 | 0.4609 | 0.1442 | 276.34 | 414.51 |
+| tfidf | 0.7123 | 0.3832 | 0.1232 | 198.61 | 270.74 |
+| bm25 | 0.7778 | 0.3843 | 0.1308 | 193.28 | 286.18 |
+| semantic | 0.8078 | 0.4508 | 0.1485 | 76.66 | 116.90 |
+| hybrid_rrf | 0.8173 | 0.4561 | 0.1468 | 456.58 | 1252.91 |
+| hybrid_weighted | 0.8262 | 0.4720 | 0.1527 | 413.17 | 740.28 |
+| hybrid_prf | 0.7932 | 0.4577 | 0.1409 | 507.15 | 639.10 |
 
 ## Limitations
 

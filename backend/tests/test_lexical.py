@@ -6,6 +6,7 @@ from pathlib import Path
 
 from app.indexing.inverted import InvertedIndex, build_index
 from app.indexing.tokenizer import tokenize
+from app.retrieval.query import parse_query
 from app.models.document import Document
 from app.retrieval.lexical import LexicalSearcher
 
@@ -37,6 +38,12 @@ class TokenizerTests(unittest.TestCase):
 
     def test_empty_input(self):
         self.assertEqual(tokenize(""), [])
+
+    def test_dotted_names_are_also_split(self):
+        self.assertEqual(tokenize("users.find"), ["users.find", "users", "find"])
+        self.assertEqual(tokenize("users.find", split_identifiers=False), ["users.find"])
+        self.assertEqual(tokenize("3.14"), ["3.14"])
+        self.assertEqual(parse_query("users.find AND map").terms, ["users.find", "map"])
 
 
 class IndexAndRetrievalTests(unittest.TestCase):

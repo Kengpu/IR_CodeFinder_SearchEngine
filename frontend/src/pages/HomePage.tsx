@@ -58,14 +58,14 @@ export function HomePage() {
               />
               <button type="submit">Search</button>
             </form>
-            <p>Finds answered Stack Overflow questions that match your error, by exact words and by meaning.</p>
+            <p>Searches answered Stack Overflow questions and the official MDN and Rust error pages, by exact words and by meaning.</p>
           </div>
           <ErrorDemo />
         </div>
       </div>
       <div className="wrap browse">
-        <FacetLinks title="Questions by language" param="language" facets={languages} />
-        <FacetLinks title="Questions by tool" param="technology" facets={technologies} />
+        <FacetLinks title="Browse by language" param="language" facets={languages} />
+        <FacetLinks title="Browse by tool" param="technology" facets={technologies} />
       </div>
     </main>
   )

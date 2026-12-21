@@ -1,17 +1,18 @@
 {
-  "total_documents": 2725,
+  "total_documents": 3331,
   "dropped_no_answer_or_short": 2460,
   "schema_validation_errors": 0,
   "dedup": {
     "exact_duplicates_removed": 0,
     "near_duplicates_removed": 0,
-    "kept": 2725
+    "kept": 3331
   },
-  "documents_with_error_message": 502,
-  "documents_with_code_example": 2487,
+  "documents_with_error_message": 1108,
+  "documents_with_code_example": 3089,
   "languages": {
+    "javascript": 599,
     "python": 523,
-    "javascript": 468,
+    "rust": 475,
     "java": 275,
     "sql": 242,
     "typescript": 150,
@@ -60,10 +61,12 @@
     "tensorflow": 1,
     "kubernetes": 1
   },
-  "distinct_languages": 19,
+  "distinct_languages": 20,
   "distinct_technologies": 28,
   "sources": {
-    "stackoverflow.com": 2725
+    "stackoverflow": 2725,
+    "developer.mozilla.org": 131,
+    "doc.rust-lang.org": 475
   },
-  "license": "CC BY-SA 4.0 (Stack Exchange content, attributed via source_url)"
+  "license": "Recorded per document in the license field, attributed via source_url"
 }

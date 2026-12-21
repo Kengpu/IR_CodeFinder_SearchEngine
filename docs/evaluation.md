@@ -1,6 +1,25 @@
 # Evaluation report
 
-All numbers below are from the committed run in `data/evaluation/results/`. They were produced by `scripts/evaluate.py` on this corpus and this machine; nothing in this document is a placeholder or an estimate.
+## Current run (2026-12-21): 3,331 documents
+
+This is the run saved in `data/evaluation/results/`, after adding 606 crawled MDN and Rust pages and splitting dotted names in the tokenizer. Queries and qrels are unchanged.
+
+| Mode | NDCG@5 | NDCG@10 | MAP | Recall@5 | Recall@10 | Mean (ms) | p95 (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tfidf | 0.7800 | 0.7123 | 0.3832 | 0.0885 | 0.1232 | 198.61 | 270.74 |
+| bm25 | 0.8475 | 0.7778 | 0.3843 | 0.0945 | 0.1308 | 193.28 | 286.18 |
+| semantic | 0.8713 | 0.8078 | 0.4508 | 0.1023 | 0.1485 | 76.66 | 116.90 |
+| hybrid_rrf | 0.8805 | 0.8173 | 0.4561 | 0.1035 | 0.1468 | 456.58 | 1252.91 |
+| hybrid_weighted | 0.8895 | 0.8262 | 0.4720 | 0.1055 | 0.1527 | 413.17 | 740.28 |
+| hybrid_prf | 0.8605 | 0.7932 | 0.4577 | 0.1024 | 0.1409 | 507.15 | 639.10 |
+
+The lexical modes are level with the earlier run and the semantic and hybrid modes lose 0.004 to 0.012 NDCG@10. All 40 queries come from Stack Overflow documents, and crawled pages have no relevance labels, so each one that enters a top 10 counts as wrong (22 of 400 places for `hybrid_rrf`). These queries therefore cannot show the gain on Rust and MDN errors. Judging new queries for those pages is the next step. Latency was measured on a busier machine and should not be compared with the earlier run.
+
+The link graph from `--graph-only` now has 3,331 nodes and 66,545 edges.
+
+## Earlier run: 2,725 documents
+
+The rest of this report describes the run before the crawled pages were added. Its numbers were produced by `scripts/evaluate.py` on this corpus and this machine; nothing in this document is a placeholder or an estimate.
 
 **Read the [judgment caveat](#what-these-numbers-are-not) before quoting any metric.** The qrels are deterministic corpus-derived seed judgments, not expert human assessments.
 

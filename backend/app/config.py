@@ -64,6 +64,8 @@ TARGET_SEEDS = 100
 ENABLE_STOPWORDS = True
 ENABLE_STEMMING = False  # Porter stemmer destroys code identifiers; off by default
 ENABLE_LOWERCASING = True
+# Also index the parts of dotted names: users.find -> users.find, users, find
+ENABLE_IDENTIFIER_SPLITTING = True
 ENABLE_ACCENT_FOLDING = True
 
 # --------------------------------------------------------------------------

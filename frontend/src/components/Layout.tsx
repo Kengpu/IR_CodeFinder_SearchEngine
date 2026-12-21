@@ -17,9 +17,9 @@ export function Layout() {
       <footer className="site-footer">
         <p className="wrap">
           {health?.lexical_index
-            ? `${health.documents.toLocaleString()} questions indexed. `
+            ? `${health.documents.toLocaleString()} pages indexed. `
             : health !== undefined && 'The search index is not reachable. '}
-          Content comes from Stack Overflow under CC BY-SA, and every result links to its source.
+          Content comes from Stack Overflow, MDN and the Rust docs. Every result links to its source and licence.
         </p>
       </footer>
     </div>

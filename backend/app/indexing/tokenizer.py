@@ -30,6 +30,9 @@ _TOKEN_RE = re.compile(
     """
 )
 
+# users.find, os.path.join: names whose parts are worth searching on their own.
+_DOTTED_NAME_RE = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z0-9_$]+)+")
+
 # Keep these as tokens even when they appear alone; useful in code/error queries.
 _PRESERVED_PUNCT = set("(){}[],:;.!?<>/=+*%&|^~`#@\\")
 
@@ -92,18 +95,23 @@ def _porter_stemmer():
 
 
 def tokenize(text: str, *, remove_stopwords: bool | None = None,
-             stemming: bool | None = None, lowercase: bool | None = None) -> list[str]:
+             stemming: bool | None = None, lowercase: bool | None = None,
+             split_identifiers: bool | None = None) -> list[str]:
     """Tokenize prose and source code without destroying useful syntax.
 
     Natural-language tokens are case-folded by default. Code-like identifiers
     preserve their original spelling (e.g. TypeError, MyClass, C:\\path),
     while indexers case-fold keys for case-insensitive lookup. Operators,
     punctuation, error codes, and commands are separate stable tokens.
+    Dotted names are kept whole and followed by their parts, so code matches
+    even when the variable in front of the method has another name.
     """
     if remove_stopwords is None:
         remove_stopwords = config.ENABLE_STOPWORDS
     if stemming is None:
         stemming = config.ENABLE_STEMMING
+    if split_identifiers is None:
+        split_identifiers = config.ENABLE_IDENTIFIER_SPLITTING
     # The tokenizer intentionally preserves case in source; lowercase here is
     # a compatibility switch for experiments that want a fully lowercased view.
     if lowercase is None:
@@ -142,6 +150,9 @@ def tokenize(text: str, *, remove_stopwords: bool | None = None,
             token = stemmer.stem(token)
         if token:
             tokens.append(token)
+            if split_identifiers and _DOTTED_NAME_RE.fullmatch(token):
+                tokens.extend(part for part in token.split(".") if not (
+                    remove_stopwords and part.lower() in _STOPWORDS))
     return tokens
 
 

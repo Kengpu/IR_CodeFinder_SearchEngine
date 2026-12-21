@@ -14,7 +14,7 @@ Returns service/index status.
   "status": "ok",
   "lexical_index": true,
   "semantic_index": true,
-  "documents": 2725,
+  "documents": 3331,
   "version": "1.0.0"
 }
 ```

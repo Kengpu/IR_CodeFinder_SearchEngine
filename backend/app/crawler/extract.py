@@ -333,5 +333,6 @@ def dataset_stats(docs: list[Document], dropped: int, errors: list[dict],
 
 if __name__ == "__main__":
     config.ensure_dirs()
-    s = build_corpus()
+    from .web_extract import WEB_CORPUS_PATH
+    s = build_corpus(include_web=WEB_CORPUS_PATH.exists())
     print(json.dumps(s, indent=2))

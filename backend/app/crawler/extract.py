@@ -96,10 +96,11 @@ def extract_document(question: dict, answers: list[dict] | None) -> Document | N
     body_text = html_to_text(question.get("body", ""))
     code_blocks = extract_code_blocks(question.get("body", ""))
 
-    # Choose the best answer: accepted answer wins, else highest score.
+    # Choose the best answer: accepted answer wins, else highest score. An
+    # accepted answer that readers voted below zero is not treated as best.
     best = None
     if answers:
-        accepted = [a for a in answers if a.get("is_accepted")]
+        accepted = [a for a in answers if a.get("is_accepted") and a.get("score", 0) >= 0]
         pool = accepted or sorted(answers, key=lambda a: a.get("score", 0), reverse=True)
         best = pool[0] if pool else None
     if best is None:

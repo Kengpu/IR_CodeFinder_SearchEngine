@@ -59,9 +59,9 @@ Measured from the committed artifacts (`PYTHONPATH=backend`, unpickling `indexes
 
 | Property | Value |
 |---|---|
-| Documents | 3,432 |
-| Vocabulary (distinct terms) | 48,940 |
-| Posting entries | 363,586 |
+| Documents | 3,798 |
+| Vocabulary (distinct terms) | 56,804 |
+| Posting entries | 417,575 |
 | Mean document length | 368.11 tokens |
 | Shortest / longest document | 27 / 3,348 tokens |
 

@@ -29,21 +29,29 @@ def extract_code_blocks(html: str) -> list[str]:
 def html_to_text(html: str) -> str:
     """Convert Stack Exchange HTML body to plain text, keeping code as text.
 
-    Code blocks are preserved verbatim (they carry error signatures);
-    remaining tags are stripped and entities unescaped.
+    Code is preserved verbatim (it carries error signatures); remaining tags
+    are stripped and entities unescaped. Code is set aside while that happens,
+    because once decoded ``#include <vector>`` looks like an HTML tag.
     """
     if not html:
         return ""
     s = _SCRIPT_STYLE_RE.sub(" ", html)
     # Newline markers for block-level tags so paragraphs stay separated.
     s = re.sub(r"</(p|div|li|h[1-6]|blockquote)>", "\n", s, flags=re.IGNORECASE)
-    s = _CODE_BLOCK_RE.sub(lambda m: "\n```\n" + html_mod.unescape(_TAG_RE.sub("", m.group(1))) + "\n```\n", s)
-    s = _CODE_INLINE_RE.sub(lambda m: "`" + html_mod.unescape(m.group(1)) + "`", s)
+    kept: list[str] = []
+
+    def set_aside(before: str, code: str, after: str) -> str:
+        kept.append(before + html_mod.unescape(_TAG_RE.sub("", code)) + after)
+        return f"\x00{len(kept) - 1}\x00"
+
+    s = s.replace("\x00", "")
+    s = _CODE_BLOCK_RE.sub(lambda m: "\n" + set_aside("```\n", m.group(1).strip("\n").rstrip(), "\n```") + "\n", s)
+    s = _CODE_INLINE_RE.sub(lambda m: set_aside("`", m.group(1), "`"), s)
     s = _TAG_RE.sub(" ", s)
     s = html_mod.unescape(s)
     s = _WS_RE.sub(" ", s)
     s = _NEWLINES_RE.sub("\n\n", s)
-    return s.strip()
+    return re.sub("\x00(\\d+)\x00", lambda m: kept[int(m.group(1))], s).strip()
 
 
 # --------------------------------------------------------------------------

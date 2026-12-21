@@ -21,7 +21,7 @@ Last reviewed: 2026-11-08. IDX updated 2026-12-21.
 
 Done. The Stack Exchange crawler (`crawler/stackexchange.py`) rate-limits, honors the API's returned `backoff`, and preserves raw responses in `data/raw/` so extraction is replayable. Extraction, HTML-to-text conversion, schema validation, and deduplication produce 2,725 Stack Overflow documents, and the web crawler (`crawler/web_crawler.py`, `crawler/web_extract.py`) adds 606 from MDN and the Rust docs, with zero schema validation errors (`data/processed/stats.json`).
 
-The identifier-preserving tokenizer and the hand-written inverted index are built and persisted: 48,940 terms, 363,586 posting entries, mean document length 369.02 tokens, plus SQLite metadata and language/technology/tag maps. See [indexing](indexing.md).
+The identifier-preserving tokenizer and the hand-written inverted index are built and persisted: 56,804 terms, 417,575 posting entries, mean document length 393.51 tokens, plus SQLite metadata and language/technology/tag maps. See [indexing](indexing.md).
 
 Known gaps, by design: `error_message` is extracted heuristically and is present on 502 of 2,725 documents; language and technology labels are inferred from source tags, not manually annotated.
 

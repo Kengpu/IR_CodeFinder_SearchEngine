@@ -1,23 +1,33 @@
 # Evaluation report
 
-## Current run (2026-12-21): 3,432 documents
+## Current run (2026-12-21): 3,798 documents
 
-This is the run saved in `data/evaluation/results/`, after adding 606 crawled MDN and Rust pages and 101 common Python errors, and splitting dotted names in the tokenizer. Queries and qrels are unchanged.
+This is the run saved in `data/evaluation/results/`, after adding 606 crawled MDN and Rust pages and 467 common errors from Stack Overflow, and repairing code in 1,238 documents. The 40 queries are unchanged.
 
 | Mode | NDCG@5 | NDCG@10 | MAP | Precision@10 | Recall@10 | F1@10 | Mean (ms) | p95 (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| tfidf | 0.7925 | 0.7365 | 0.3527 | 0.5725 | 0.1240 | 0.1528 | 97.64 | 125.16 |
-| bm25 | 0.8448 | 0.7733 | 0.3786 | 0.5975 | 0.1292 | 0.1601 | 108.35 | 145.95 |
-| semantic | 0.8705 | 0.8055 | 0.4470 | 0.6875 | 0.1481 | 0.1864 | 23.98 | 32.48 |
-| hybrid_rrf | 0.8803 | 0.8141 | 0.4521 | 0.6925 | 0.1465 | 0.1865 | 140.73 | 186.42 |
-| hybrid_weighted | 0.8889 | 0.8237 | 0.4684 | 0.7175 | 0.1525 | 0.1951 | 138.46 | 181.81 |
-| hybrid_prf | 0.8607 | 0.7929 | 0.4545 | 0.6800 | 0.1410 | 0.1785 | 265.32 | 365.15 |
+| tfidf | 0.7759 | 0.7287 | 0.3008 | 0.5950 | 0.0846 | 0.1268 | 108.95 | 143.44 |
+| bm25 | 0.8441 | 0.7916 | 0.3265 | 0.6675 | 0.0929 | 0.1405 | 121.73 | 149.88 |
+| semantic | 0.8571 | 0.8125 | 0.3994 | 0.7425 | 0.1056 | 0.1586 | 23.77 | 35.99 |
+| hybrid_rrf | 0.8903 | 0.8354 | 0.3986 | 0.7475 | 0.1045 | 0.1596 | 155.92 | 189.72 |
+| hybrid_weighted | 0.8944 | 0.8429 | 0.4216 | 0.7675 | 0.1066 | 0.1631 | 158.37 | 193.88 |
+| hybrid_prf | 0.8540 | 0.8038 | 0.4059 | 0.7425 | 0.1041 | 0.1582 | 309.39 | 580.25 |
 
-**Precision, Recall and F1.** Precision@10 is the share of the ten results that are relevant, Recall@10 is the share of all relevant documents found, and F1 is their harmonic mean, calculated per query and then averaged. Recall and F1 look low because a query has 80 relevant documents on average, so ten results can never find most of them. Compare them between methods, not against 1.0.
+**Labels were added for the new documents.** A document without a label counts as wrong, and 97 of the 400 top-ten places of `hybrid_weighted` went to newly added Stack Overflow documents. `scripts/extend_labels.py` applies the original labelling rule to the added documents: 1,227 new labels, and all 3,196 existing labels kept. The effect on `hybrid_weighted` NDCG@10:
 
-**TF-IDF now uses cosine similarity.** Before, it added up the matching weights. On the 3,331 documents of that time, cosine raised NDCG@10 from 0.7123 to 0.7382 and lowered MAP from 0.3832 to 0.3533: the top ten improved, but relevant documents further down moved lower. BM25 is still ahead on every metric.
+| Measured with | NDCG@10 |
+|---|---:|
+| Original labels, added documents count as wrong | 0.7696 |
+| Original labels, only the 2,725 documents they cover (3,331-document corpus: 0.8324) | 0.8326 |
+| Extended labels (the table above) | 0.8429 |
 
-Adding the crawled pages left BM25 level with the earlier run and cost the semantic and hybrid modes 0.004 to 0.012 NDCG@10. Adding the Python errors then cost every mode less than 0.005. All 40 queries come from Stack Overflow documents, and crawled pages have no relevance labels, so each one that enters a top 10 counts as wrong (22 of 400 places for `hybrid_rrf` before the Python errors were added). These queries therefore cannot show the gain on Rust and MDN errors. The next section measures those separately. Latency depends on what else the machine is doing, so do not compare it with the earlier run.
+The middle row is the fair comparison with the earlier corpus: ranking quality in the top ten did not change. Do not read the last row as an improvement, because its labels are different.
+
+**Precision, Recall and F1.** Precision@10 is the share of the ten results that are relevant, Recall@10 is the share of all relevant documents found, and F1 is their harmonic mean, calculated per query and then averaged. Recall and F1 look low because a query has about 110 relevant documents on average, so ten results can never find most of them. Compare them between methods, not against 1.0.
+
+**TF-IDF uses cosine similarity.** Before, it added up the matching weights. On the 3,331 documents of that time, cosine raised NDCG@10 from 0.7123 to 0.7382 and lowered MAP from 0.3832 to 0.3533. BM25 is still ahead on every metric.
+
+Latency depends on what else the machine is doing, so do not compare it with the earlier run.
 
 ### Questions about the crawled pages
 
@@ -25,18 +35,20 @@ Adding the crawled pages left BM25 level with the earlier run and cost the seman
 
 | Mode | Right page first | In the top 3 | In the top 10 | MRR@10 |
 |---|---:|---:|---:|---:|
-| tfidf | 0.2500 | 0.5417 | 0.7917 | 0.4208 |
-| bm25 | 0.4583 | 0.6667 | 0.7500 | 0.5799 |
-| semantic | 0.5417 | 0.6667 | 0.8333 | 0.6226 |
-| hybrid_rrf | 0.5833 | 0.7500 | 0.8333 | 0.6701 |
-| hybrid_weighted | 0.6250 | 0.7917 | 0.9167 | 0.7194 |
-| hybrid_prf | 0.5417 | 0.7083 | 0.8333 | 0.6314 |
+| tfidf | 0.2500 | 0.5000 | 0.7917 | 0.4150 |
+| bm25 | 0.3750 | 0.6250 | 0.7500 | 0.5167 |
+| semantic | 0.4583 | 0.5833 | 0.8333 | 0.5483 |
+| hybrid_rrf | 0.5000 | 0.6667 | 0.8333 | 0.5976 |
+| hybrid_weighted | 0.5417 | 0.7500 | 0.8750 | 0.6472 |
+| hybrid_prf | 0.4583 | 0.5833 | 0.8333 | 0.5569 |
 
 **Two questions fail in every method.** "cannot find value `total` in this scope" does not find E0425, and "rust struct that contains itself" does not find E0072. The official pages use other words ("unresolved name", "recursive type"). Plain words that differ from the page are the weak point of the search.
 
+**More errors made this table lower.** With 3,432 documents, `hybrid_weighted` had the right page first for 15 of 24 questions; now it is 13 of 24. In two of the three questions that lost first or third place, Stack Overflow questions about exactly the same error now come first, such as "RangeError: Maximum call stack size exceeded". They help the user but count as wrong here, because only the official page is labelled.
+
 **Limits.** The questions and right pages were chosen before running the search, and the search was not tuned to them, but they have not been checked by a person. A useful Stack Overflow result counts as wrong. With 24 questions, one question moves a score by 0.04, so small differences between methods mean little.
 
-The link graph from `--graph-only` now has 3,432 nodes and 68,565 edges.
+The link graph from `--graph-only` now has 3,798 nodes and 75,749 edges.
 
 ## Earlier run: 2,725 documents
 

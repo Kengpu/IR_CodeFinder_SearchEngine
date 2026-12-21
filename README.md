@@ -4,7 +4,7 @@ CodeFinder is an information retrieval system designed to help developers find s
 
 The system combines **TF-IDF, BM25, Boolean Retrieval, Sentence Transformers, FAISS, Reciprocal Rank Fusion (RRF), Weighted Fusion, Pseudo-Relevance Feedback (PRF), and Field-Aware Re-ranking**.
 
-The current processed dataset contains **3,432 documents**: **2,826 real Stack Overflow Q&A documents** and **606 official error pages crawled from MDN and the Rust docs**. They cover **20 inferred programming languages** and **28 technologies**. Each document includes its source URL, license information, and author attribution where provided by the Stack Exchange API.
+The current processed dataset contains **3,798 documents**: **3,192 real Stack Overflow Q&A documents** and **606 official error pages crawled from MDN and the Rust docs**. They cover **21 inferred programming languages** and **28 technologies**. Each document includes its source URL, license information, and author attribution where provided by the Stack Exchange API.
 
 Search results are never hardcoded. The React frontend communicates with the FastAPI backend for every search request, document detail, and related-error view.
 
@@ -425,4 +425,4 @@ The project serves as a practical demonstration of information retrieval concept
 
 **Project:** CodeFinder — Developer Error & Solution Search Engine  
 **Technology:** Python, FastAPI, React, TypeScript, FAISS, Sentence Transformers  
-**Dataset:** 2,826 Stack Overflow Q&A documents and 606 MDN and Rust error pages
+**Dataset:** 3,192 Stack Overflow Q&A documents and 606 MDN and Rust error pages

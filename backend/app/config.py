@@ -122,6 +122,8 @@ LLM_MAX_TOKENS = int(os.environ.get("LLM_MAX_TOKENS", "1024"))
 LLM_TIMEOUT_SECONDS = float(os.environ.get("LLM_TIMEOUT_SECONDS", "60.0"))
 
 RAG_TOP_K = 5                          # documents given to the LLM
+RAG_DOC_CHARS = 5000                   # most text taken from one document
+RAG_TOTAL_CHARS = 20000                # about 5,000 tokens
 RAG_SEARCH_MODE = "hybrid_weighted"    # best measured retrieval mode
 
 

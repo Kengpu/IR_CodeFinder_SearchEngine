@@ -35,6 +35,8 @@ Three independent switches in `backend/app/config.py` control the rest, so ablat
 
 Multiword commands are indexed twice: as component tokens (`npm`, `install`) and as a joined phrase token (`npm_install`), so both exact and broad queries match.
 
+Dotted names are indexed whole and by part: `users.find` gives `users.find`, `users` and `find` (`ENABLE_IDENTIFIER_SPLITTING`). A line of code then matches even when the variable has another name. Boolean queries do not split names, so an operand stays one operand.
+
 Index keys are case-folded by `canonical_token`, which changes the key without changing token boundaries. `TypeError` and `typeerror` therefore hit the same postings while snippets still show the original spelling.
 
 ## Index structure
@@ -57,13 +59,13 @@ Measured from the committed artifacts (`PYTHONPATH=backend`, unpickling `indexes
 
 | Property | Value |
 |---|---|
-| Documents | 2,725 |
-| Vocabulary (distinct terms) | 43,516 |
-| Posting entries | 303,628 |
-| Mean document length | 366.26 tokens |
-| Shortest / longest document | 27 / 3,334 tokens |
+| Documents | 3,798 |
+| Vocabulary (distinct terms) | 56,804 |
+| Posting entries | 417,575 |
+| Mean document length | 368.11 tokens |
+| Shortest / longest document | 27 / 3,348 tokens |
 
-Artifact sizes: `inverted_index.pkl` 11 MB, `meta_index.json` 8.7 MB, `metadata.db` 8.4 MB, `doc_lengths.pkl` 44 KB.
+Artifact sizes: `inverted_index.pkl` 12 MB, `meta_index.json` 10 MB, `metadata.db` 10 MB, `doc_lengths.pkl` 54 KB.
 
 ## Persistence
 

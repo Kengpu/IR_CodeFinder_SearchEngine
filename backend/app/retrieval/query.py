@@ -36,7 +36,8 @@ def parse_query(query: str) -> ParsedQuery:
     natural-language queries. Explicit operators are retained for Boolean
     search. Parentheses are emitted by the identifier-preserving tokenizer.
     """
-    raw_tokens = tokenize(query, remove_stopwords=False, stemming=False)
+    # Splitting users.find here would turn one operand into three ORed ones.
+    raw_tokens = tokenize(query, remove_stopwords=False, stemming=False, split_identifiers=False)
     tokens: list[QueryToken] = []
     for raw in raw_tokens:
         upper = raw.upper()

@@ -1,0 +1,189 @@
+{
+  "pages_fetched": 651,
+  "pages_failed": 0,
+  "total_documents": 606,
+  "by_source": {
+    "developer.mozilla.org": 131,
+    "doc.rust-lang.org": 475
+  },
+  "with_code_example": 602,
+  "dedup": {
+    "exact_duplicates_removed": 0,
+    "near_duplicates_removed": 1,
+    "kept": 606
+  },
+  "dropped": [
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0010.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0030.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0053.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0110.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0132.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0138.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0208.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0230.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0231.html",
+      "reason": "no description on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0232.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0243.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0244.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0251.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0256.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0301.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0302.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0388.html",
+      "reason": "no description on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0570.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0589.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0635.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0636.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0640.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0643.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0646.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0647.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0657.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0660.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0661.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0662.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0663.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0664.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0671.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0701.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0705.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0712.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0717.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0718.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0729.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0735.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0737.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0739.html",
+      "reason": "no solution on page"
+    },
+    {
+      "url": "https://doc.rust-lang.org/error_codes/E0773.html",
+      "reason": "no solution on page"
+    }
+  ],
+  "graph": {
+    "nodes": 1015,
+    "edges": 1490
+  }
+}

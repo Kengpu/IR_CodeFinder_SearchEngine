@@ -1,4 +1,5 @@
 import type {
+  AnswerResponse,
   DocumentDetail,
   EvaluationResponse,
   Facet,
@@ -34,6 +35,13 @@ export function search(params: SearchParams, signal?: AbortSignal): Promise<Sear
     if (value !== undefined && value !== '') query.set(key, String(value))
   })
   return request<SearchResponse>(`/search?${query.toString()}`, { signal })
+}
+
+export function getAnswer(params: { q: string; language?: string; technology?: string }, signal?: AbortSignal): Promise<AnswerResponse> {
+  const query = new URLSearchParams({ q: params.q })
+  if (params.language) query.set('language', params.language)
+  if (params.technology) query.set('technology', params.technology)
+  return request<AnswerResponse>(`/answer?${query.toString()}`, { signal })
 }
 
 export function getDocument(id: string, signal?: AbortSignal): Promise<DocumentDetail> {

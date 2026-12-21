@@ -1,69 +1,72 @@
-import { useState } from 'react'
-import { ArrowRight, Code2, Search, Sparkles, Terminal } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
-import { useHealth } from '../hooks/useHealth'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ErrorDemo } from '../components/ErrorDemo'
+import { languageColour } from '../components/Language'
+import { getLanguages, getTechnologies } from '../services/api'
+import type { Facet } from '../types/api'
 
-const examples = [
-  'TypeError: cannot read properties of undefined',
-  'Python ModuleNotFoundError: No module named pandas',
-  'npm install ERESOLVE unable to resolve dependency tree',
-]
-const popular = ['python', 'javascript', 'reactjs', 'django', 'pandas', 'mysql', 'docker']
+function FacetLinks({ title, param, facets }: { title: string; param: 'language' | 'technology'; facets: Facet[] }) {
+  if (facets.length === 0) return null
+  const largest = facets[0].count
+  return (
+    <section>
+      <h2>{title}</h2>
+      <ul className="facet-bars">
+        {facets.slice(0, 10).map((facet) => (
+          <li key={facet.name}>
+            <Link to={`/search?${new URLSearchParams({ q: 'error', [param]: facet.name })}`}>
+              <span>{facet.name}</span>
+              <i aria-hidden="true"><b style={{ width: `${(facet.count / largest) * 100}%`, background: param === 'language' ? languageColour(facet.name) : undefined }} /></i>
+              <span>{facet.count}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 export function HomePage() {
   const [query, setQuery] = useState('')
-  const health = useHealth()
+  const [languages, setLanguages] = useState<Facet[]>([])
+  const [technologies, setTechnologies] = useState<Facet[]>([])
   const navigate = useNavigate()
 
-  function submit(value = query) {
-    const trimmed = value.trim()
+  useEffect(() => {
+    getLanguages().then(setLanguages).catch(() => undefined)
+    getTechnologies().then(setTechnologies).catch(() => undefined)
+  }, [])
+
+  function submit() {
+    const trimmed = query.trim()
     if (trimmed) navigate(`/search?q=${encodeURIComponent(trimmed)}`)
   }
 
   return (
-    <main className="home-page">
-      <section className="hero">
-        <div className="eyebrow"><span className="pulse-dot" /> Developer knowledge, indexed</div>
-        <h1>Find the fix.<br /><span>Understand the error.</span></h1>
-        <p className="hero-copy">Search real developer questions and solutions across languages, frameworks, and tools.</p>
-        <form className="hero-search" onSubmit={(event) => { event.preventDefault(); submit() }}>
-          <Search size={21} aria-hidden="true" />
-          <input
-            aria-label="Search programming errors and questions"
-            placeholder="Paste an error or describe your problem…"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-          <button type="submit">Search <ArrowRight size={16} /></button>
-        </form>
-        <div className="search-hint"><kbd>↵</kbd> to search <span>•</span> Exact errors and natural-language questions</div>
-        <div className="example-row">
-          <span>Try:</span>
-          {examples.map((example) => <button key={example} onClick={() => { setQuery(example); submit(example) }}>{example}</button>)}
+    <main>
+      <div className="band home-band">
+        <div className="wrap home-top">
+          <div>
+            <h1>What error are you getting?</h1>
+            <form className="search-form" role="search" onSubmit={(event) => { event.preventDefault(); submit() }}>
+              <input
+                type="search"
+                aria-label="Search programming errors and questions"
+                placeholder="Paste the error message"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+              <button type="submit">Search</button>
+            </form>
+            <p>Searches answered Stack Overflow questions and the official MDN and Rust error pages, by exact words and by meaning.</p>
+          </div>
+          <ErrorDemo />
         </div>
-      </section>
-
-      <section className="popular-section" aria-labelledby="popular-title">
-        <div className="section-heading">
-          <div><span className="section-kicker">START EXPLORING</span><h2 id="popular-title">Popular technologies</h2></div>
-          <span className="section-note">Filters are drawn from the live corpus</span>
-        </div>
-        <div className="technology-grid">
-          {popular.map((technology, index) => (
-            <button className="technology-card" key={technology} onClick={() => submit(`error ${technology}`)}>
-              <span className={`tech-icon tech-${index}`}><Code2 size={19} /></span>
-              <span className="tech-name">{technology}</span>
-              <ArrowRight size={15} className="tech-arrow" />
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="feature-strip">
-        <div className="feature-item"><span className="feature-icon"><Terminal size={18} /></span><div><strong>Built for real errors</strong><span>Source-linked answers from developer Q&A</span></div></div>
-        <div className="feature-item"><span className="feature-icon"><Sparkles size={18} /></span><div><strong>Search by meaning</strong><span>Lexical, semantic, or hybrid retrieval</span></div></div>
-        <div className="feature-status"><span className={`status-indicator ${health?.lexical_index ? 'online' : ''}`} />{health?.lexical_index ? `${health.documents.toLocaleString()} indexed documents` : 'Connecting to search index'}</div>
-      </section>
+      </div>
+      <div className="wrap browse">
+        <FacetLinks title="Browse by language" param="language" facets={languages} />
+        <FacetLinks title="Browse by tool" param="technology" facets={technologies} />
+      </div>
     </main>
   )
 }

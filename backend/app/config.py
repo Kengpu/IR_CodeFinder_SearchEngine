@@ -8,11 +8,16 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 # --------------------------------------------------------------------------
 # Paths
 # --------------------------------------------------------------------------
 # Project root = parent of the backend/ directory (this file lives in backend/app)
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+
+# Private settings such as LLM_API_KEY. The file is not in Git; see .env.example.
+load_dotenv(PROJECT_ROOT / ".env")
 
 DATA_DIR = PROJECT_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
@@ -44,6 +49,7 @@ EVAL_DIR = DATA_DIR / "evaluation"
 QRELS_PATH = EVAL_DIR / "qrels.tsv"
 EVAL_QUERIES_PATH = EVAL_DIR / "eval_queries.jsonl"
 EVAL_RESULTS_DIR = EVAL_DIR / "results"
+WEB_QUERIES_PATH = EVAL_DIR / "web_queries.jsonl"   # questions about the crawled pages
 
 # --------------------------------------------------------------------------
 # Corpus / crawler settings
@@ -64,6 +70,8 @@ TARGET_SEEDS = 100
 ENABLE_STOPWORDS = True
 ENABLE_STEMMING = False  # Porter stemmer destroys code identifiers; off by default
 ENABLE_LOWERCASING = True
+# Also index the parts of dotted names: users.find -> users.find, users, find
+ENABLE_IDENTIFIER_SPLITTING = True
 ENABLE_ACCENT_FOLDING = True
 
 # --------------------------------------------------------------------------
@@ -101,6 +109,22 @@ PRF_ORIGINAL_WEIGHT = 0.7  # weight of original query vs expanded part in BM25
 # Evaluation
 # --------------------------------------------------------------------------
 EVAL_K_VALUES = [5, 10]
+
+# --------------------------------------------------------------------------
+# LLM / RAG configuration
+# --------------------------------------------------------------------------
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "ollama")
+LLM_MODEL = os.environ.get("LLM_MODEL", "qwen2.5-coder:7b")
+LLM_API_KEY = os.environ.get("LLM_API_KEY", "")
+LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "")
+LLM_TEMPERATURE = float(os.environ.get("LLM_TEMPERATURE", "0.2"))
+LLM_MAX_TOKENS = int(os.environ.get("LLM_MAX_TOKENS", "1024"))
+LLM_TIMEOUT_SECONDS = float(os.environ.get("LLM_TIMEOUT_SECONDS", "60.0"))
+
+RAG_TOP_K = 5                          # documents given to the LLM
+RAG_DOC_CHARS = 5000                   # most text taken from one document
+RAG_TOTAL_CHARS = 20000                # about 5,000 tokens
+RAG_SEARCH_MODE = "hybrid_weighted"    # best measured retrieval mode
 
 
 def ensure_dirs() -> None:

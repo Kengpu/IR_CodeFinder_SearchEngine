@@ -61,6 +61,23 @@ class TechnologyCount(BaseModel):
     count: int
 
 
+class AnswerSource(BaseModel):
+    number: int
+    doc_id: str
+    title: str
+    source_url: str
+    cited: bool
+
+
+class AnswerResponse(BaseModel):
+    """``answer`` is null when the retrieved documents do not cover the question."""
+
+    query: str
+    answer: str | None
+    sources: list[AnswerSource]
+    model: str | None = None
+
+
 class EvaluationResponse(BaseModel):
     available: bool
     metrics: dict[str, Any] = Field(default_factory=dict)

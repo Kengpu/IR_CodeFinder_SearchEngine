@@ -56,6 +56,10 @@ class InvertedIndex:
     def docs_for_term(self, term: str) -> set[str]:
         return set(self.postings.get(canonical_token(term), {}))
 
+    def postings_list(self, term: str) -> list[str]:
+        """Sorted ids of the documents containing ``term`` (see ``postings``)."""
+        return sorted(self.postings.get(canonical_token(term), {}))
+
     def filtered_doc_ids(self, language: str | None = None,
                          technology: str | None = None,
                          tags: Iterable[str] | None = None) -> set[str] | None:

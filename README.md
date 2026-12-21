@@ -117,7 +117,7 @@ The project includes technical documentation describing the system design, imple
 Before installing the project, make sure your environment has:
 
 - Python 3.12 or newer.
-- Node.js 22.12 or newer.
+- Node.js 20 or newer.
 - npm.
 - Internet access for initial Stack Exchange API and model downloads.
 - CPU support. GPU acceleration is optional through the installed PyTorch build.

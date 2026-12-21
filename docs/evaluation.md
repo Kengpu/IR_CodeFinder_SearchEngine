@@ -1,23 +1,23 @@
 # Evaluation report
 
-## Current run (2026-12-21): 3,331 documents
+## Current run (2026-12-21): 3,432 documents
 
-This is the run saved in `data/evaluation/results/`, after adding 606 crawled MDN and Rust pages and splitting dotted names in the tokenizer. Queries and qrels are unchanged.
+This is the run saved in `data/evaluation/results/`, after adding 606 crawled MDN and Rust pages and 101 common Python errors, and splitting dotted names in the tokenizer. Queries and qrels are unchanged.
 
 | Mode | NDCG@5 | NDCG@10 | MAP | Precision@10 | Recall@10 | F1@10 | Mean (ms) | p95 (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| tfidf | 0.7975 | 0.7382 | 0.3533 | 0.5750 | 0.1242 | 0.1531 | 105.91 | 141.62 |
-| bm25 | 0.8475 | 0.7778 | 0.3843 | 0.6075 | 0.1308 | 0.1626 | 110.90 | 154.22 |
-| semantic | 0.8713 | 0.8078 | 0.4508 | 0.6950 | 0.1485 | 0.1870 | 25.45 | 32.58 |
-| hybrid_rrf | 0.8805 | 0.8173 | 0.4561 | 0.6975 | 0.1468 | 0.1869 | 145.72 | 185.42 |
-| hybrid_weighted | 0.8895 | 0.8262 | 0.4720 | 0.7225 | 0.1527 | 0.1955 | 148.81 | 201.19 |
-| hybrid_prf | 0.8605 | 0.7932 | 0.4577 | 0.6850 | 0.1409 | 0.1785 | 282.85 | 406.22 |
+| tfidf | 0.7925 | 0.7365 | 0.3527 | 0.5725 | 0.1240 | 0.1528 | 97.64 | 125.16 |
+| bm25 | 0.8448 | 0.7733 | 0.3786 | 0.5975 | 0.1292 | 0.1601 | 108.35 | 145.95 |
+| semantic | 0.8705 | 0.8055 | 0.4470 | 0.6875 | 0.1481 | 0.1864 | 23.98 | 32.48 |
+| hybrid_rrf | 0.8803 | 0.8141 | 0.4521 | 0.6925 | 0.1465 | 0.1865 | 140.73 | 186.42 |
+| hybrid_weighted | 0.8889 | 0.8237 | 0.4684 | 0.7175 | 0.1525 | 0.1951 | 138.46 | 181.81 |
+| hybrid_prf | 0.8607 | 0.7929 | 0.4545 | 0.6800 | 0.1410 | 0.1785 | 265.32 | 365.15 |
 
 **Precision, Recall and F1.** Precision@10 is the share of the ten results that are relevant, Recall@10 is the share of all relevant documents found, and F1 is their harmonic mean, calculated per query and then averaged. Recall and F1 look low because a query has 80 relevant documents on average, so ten results can never find most of them. Compare them between methods, not against 1.0.
 
-**TF-IDF now uses cosine similarity.** Before, it added up the matching weights. On the same data, cosine raised NDCG@10 from 0.7123 to 0.7382 and lowered MAP from 0.3832 to 0.3533: the top ten improved, but relevant documents further down moved lower. BM25 is still ahead on every metric.
+**TF-IDF now uses cosine similarity.** Before, it added up the matching weights. On the 3,331 documents of that time, cosine raised NDCG@10 from 0.7123 to 0.7382 and lowered MAP from 0.3832 to 0.3533: the top ten improved, but relevant documents further down moved lower. BM25 is still ahead on every metric.
 
-BM25 is level with the earlier run and the semantic and hybrid modes lose 0.004 to 0.012 NDCG@10. All 40 queries come from Stack Overflow documents, and crawled pages have no relevance labels, so each one that enters a top 10 counts as wrong (22 of 400 places for `hybrid_rrf`). These queries therefore cannot show the gain on Rust and MDN errors. The next section measures those separately. Latency depends on what else the machine is doing, so do not compare it with the earlier run.
+Adding the crawled pages left BM25 level with the earlier run and cost the semantic and hybrid modes 0.004 to 0.012 NDCG@10. Adding the Python errors then cost every mode less than 0.005. All 40 queries come from Stack Overflow documents, and crawled pages have no relevance labels, so each one that enters a top 10 counts as wrong (22 of 400 places for `hybrid_rrf` before the Python errors were added). These queries therefore cannot show the gain on Rust and MDN errors. The next section measures those separately. Latency depends on what else the machine is doing, so do not compare it with the earlier run.
 
 ### Questions about the crawled pages
 
@@ -25,18 +25,18 @@ BM25 is level with the earlier run and the semantic and hybrid modes lose 0.004 
 
 | Mode | Right page first | In the top 3 | In the top 10 | MRR@10 |
 |---|---:|---:|---:|---:|
-| tfidf | 0.2500 | 0.5417 | 0.7917 | 0.4272 |
+| tfidf | 0.2500 | 0.5417 | 0.7917 | 0.4208 |
 | bm25 | 0.4583 | 0.6667 | 0.7500 | 0.5799 |
-| semantic | 0.5833 | 0.6667 | 0.8333 | 0.6503 |
+| semantic | 0.5417 | 0.6667 | 0.8333 | 0.6226 |
 | hybrid_rrf | 0.5833 | 0.7500 | 0.8333 | 0.6701 |
 | hybrid_weighted | 0.6250 | 0.7917 | 0.9167 | 0.7194 |
-| hybrid_prf | 0.5417 | 0.7083 | 0.8333 | 0.6377 |
+| hybrid_prf | 0.5417 | 0.7083 | 0.8333 | 0.6314 |
 
 **Two questions fail in every method.** "cannot find value `total` in this scope" does not find E0425, and "rust struct that contains itself" does not find E0072. The official pages use other words ("unresolved name", "recursive type"). Plain words that differ from the page are the weak point of the search.
 
 **Limits.** The questions and right pages were chosen before running the search, and the search was not tuned to them, but they have not been checked by a person. A useful Stack Overflow result counts as wrong. With 24 questions, one question moves a score by 0.04, so small differences between methods mean little.
 
-The link graph from `--graph-only` now has 3,331 nodes and 66,545 edges.
+The link graph from `--graph-only` now has 3,432 nodes and 68,565 edges.
 
 ## Earlier run: 2,725 documents
 

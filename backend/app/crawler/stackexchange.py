@@ -123,7 +123,7 @@ class StackExchangeCrawler:
         for page in range(1, pages + 1):
             data = self._get("search/advanced", {
                 "tagged": tag,
-                "intitle": phrase,
+                "title": phrase,  # this endpoint ignores "intitle"
                 "pagesize": 100,
                 "page": page,
                 "order": "desc",
@@ -140,15 +140,19 @@ class StackExchangeCrawler:
         answers: dict[int, list[dict]] = defaultdict(list)
         for i in range(0, len(question_ids), 100):
             chunk = question_ids[i:i + 100]
-            data = self._get("questions/{ids}/answers".format(
-                ids=";".join(str(q) for q in chunk)), {
-                "pagesize": 100,
-                "order": "desc",
-                "sort": "votes",
-                "filter": "withbody",
-            })
-            for a in data.get("items", []):
-                answers.setdefault(a["question_id"], []).append(a)
+            page, has_more = 1, True
+            while has_more:  # 100 questions have far more than 100 answers
+                data = self._get("questions/{ids}/answers".format(
+                    ids=";".join(str(q) for q in chunk)), {
+                    "pagesize": 100,
+                    "page": page,
+                    "order": "desc",
+                    "sort": "votes",
+                    "filter": "withbody",
+                })
+                for a in data.get("items", []):
+                    answers[a["question_id"]].append(a)
+                page, has_more = page + 1, bool(data.get("has_more"))
         return answers
 
     # ------------------------------------------------------------------

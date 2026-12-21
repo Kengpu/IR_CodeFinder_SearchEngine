@@ -1,6 +1,6 @@
 {
   "experiment": "CodeFinder retrieval evaluation",
-  "dataset_documents": 3331,
+  "dataset_documents": 3432,
   "evaluation_query_count": 40,
   "qrel_query_count": 40,
   "judgments": "deterministic seed qrels; not expert human judgments",
@@ -8,117 +8,117 @@
   "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
   "metrics": {
     "tfidf": {
-      "ndcg@5": 0.7975471759054241,
-      "precision@5": 0.645,
-      "recall@5": 0.09109027396011173,
-      "f1@5": 0.11292298477869764,
-      "ndcg@10": 0.7381838500539704,
-      "precision@10": 0.575,
-      "recall@10": 0.12416181367826569,
-      "f1@10": 0.15311576239088287,
-      "map": 0.3533455805890545,
+      "ndcg@5": 0.7924709197763891,
+      "precision@5": 0.635,
+      "recall@5": 0.09076163454678671,
+      "f1@5": 0.11228852270014869,
+      "ndcg@10": 0.7365020593265703,
+      "precision@10": 0.5725,
+      "recall@10": 0.1239752465140866,
+      "f1@10": 0.15276854016866065,
+      "map": 0.35271857875447543,
       "judged_queries": 40.0,
-      "latency_mean_ms": 105.91412999992826,
-      "latency_p95_ms": 141.62359499787254
+      "latency_mean_ms": 97.6395450000382,
+      "latency_p95_ms": 125.160720002168
     },
     "bm25": {
-      "ndcg@5": 0.8475219433228464,
-      "precision@5": 0.71,
-      "recall@5": 0.09447934432729208,
-      "f1@5": 0.11954106908125524,
-      "ndcg@10": 0.7777740610495681,
-      "precision@10": 0.6075,
-      "recall@10": 0.1307706159996036,
-      "f1@10": 0.16261882579599504,
-      "map": 0.3843205446208235,
+      "ndcg@5": 0.8447757772711968,
+      "precision@5": 0.705,
+      "recall@5": 0.09558122904669707,
+      "f1@5": 0.12104150860208558,
+      "ndcg@10": 0.7732978226231334,
+      "precision@10": 0.5974999999999999,
+      "recall@10": 0.12922130972286844,
+      "f1@10": 0.1600612454655274,
+      "map": 0.3786161722642146,
       "judged_queries": 40.0,
-      "latency_mean_ms": 110.89728999977524,
-      "latency_p95_ms": 154.2210849982438
+      "latency_mean_ms": 108.35277749984016,
+      "latency_p95_ms": 145.94874499871366
     },
     "semantic": {
-      "ndcg@5": 0.8712517968981208,
-      "precision@5": 0.7849999999999999,
-      "recall@5": 0.10232498784696605,
-      "f1@5": 0.1327922794146342,
-      "ndcg@10": 0.8078026432213811,
-      "precision@10": 0.6950000000000001,
-      "recall@10": 0.14845853810593457,
-      "f1@10": 0.18704253118326214,
-      "map": 0.450843845000914,
+      "ndcg@5": 0.8704988941291052,
+      "precision@5": 0.78,
+      "recall@5": 0.10221186567502034,
+      "f1@5": 0.1325710404765811,
+      "ndcg@10": 0.8054658833644215,
+      "precision@10": 0.6875,
+      "recall@10": 0.14811917159009746,
+      "f1@10": 0.18639318053391146,
+      "map": 0.4469547954342308,
       "judged_queries": 40.0,
-      "latency_mean_ms": 25.448237500131654,
-      "latency_p95_ms": 32.581244999164475
+      "latency_mean_ms": 23.9827125001284,
+      "latency_p95_ms": 32.48021000144945
     },
     "hybrid_rrf": {
-      "ndcg@5": 0.8805401864713625,
+      "ndcg@5": 0.8802843137771115,
       "precision@5": 0.79,
       "recall@5": 0.10346277938088604,
       "f1@5": 0.1344823739831708,
-      "ndcg@10": 0.8172513963344923,
-      "precision@10": 0.6975,
-      "recall@10": 0.14676850069157238,
-      "f1@10": 0.1869206817800702,
-      "map": 0.45606298557963276,
+      "ndcg@10": 0.8141284438175644,
+      "precision@10": 0.6925,
+      "recall@10": 0.14654225634768098,
+      "f1@10": 0.18648778134716978,
+      "map": 0.45209597033661264,
       "judged_queries": 40.0,
-      "latency_mean_ms": 145.7215624998753,
-      "latency_p95_ms": 185.4247099998246
+      "latency_mean_ms": 140.72774250034854,
+      "latency_p95_ms": 186.41701999858915
     },
     "hybrid_weighted": {
-      "ndcg@5": 0.8895480589794715,
-      "precision@5": 0.8150000000000001,
-      "recall@5": 0.10552402775471892,
-      "f1@5": 0.13833732013092678,
-      "ndcg@10": 0.8262244611328358,
-      "precision@10": 0.7224999999999999,
-      "recall@10": 0.15272626433293224,
-      "f1@10": 0.19552467207797739,
-      "map": 0.47201728952175354,
+      "ndcg@5": 0.8889175900011697,
+      "precision@5": 0.82,
+      "recall@5": 0.10784261817182339,
+      "f1@5": 0.14154275771136435,
+      "ndcg@10": 0.8236695463782491,
+      "precision@10": 0.7175,
+      "recall@10": 0.15250001998904084,
+      "f1@10": 0.19509177164507696,
+      "map": 0.46839748723100094,
       "judged_queries": 40.0,
-      "latency_mean_ms": 148.81454999995185,
-      "latency_p95_ms": 201.19143500251081
+      "latency_mean_ms": 138.45775999998295,
+      "latency_p95_ms": 181.81221499962703
     },
     "hybrid_prf": {
-      "ndcg@5": 0.8605177973965554,
-      "precision@5": 0.79,
-      "recall@5": 0.10238166647912172,
-      "f1@5": 0.13291646577982777,
-      "ndcg@10": 0.7932198338963217,
-      "precision@10": 0.685,
-      "recall@10": 0.140862798704842,
-      "f1@10": 0.17851005699337616,
-      "map": 0.4577275826884514,
+      "ndcg@5": 0.8606791192833537,
+      "precision@5": 0.795,
+      "recall@5": 0.10478294848500054,
+      "f1@5": 0.1362765085148705,
+      "ndcg@10": 0.7929160880148156,
+      "precision@10": 0.6799999999999999,
+      "recall@10": 0.1410030447784093,
+      "f1@10": 0.1785406125687859,
+      "map": 0.45453988178689386,
       "judged_queries": 40.0,
-      "latency_mean_ms": 282.85421250011495,
-      "latency_p95_ms": 406.2217650007365
+      "latency_mean_ms": 265.3248274999896,
+      "latency_p95_ms": 365.1450099998322
     }
   },
   "ablation": {
     "hybrid_prf_disabled": {
-      "ndcg@5": 0.8805401864713625,
+      "ndcg@5": 0.8802843137771115,
       "precision@5": 0.79,
       "recall@5": 0.10346277938088604,
       "f1@5": 0.1344823739831708,
-      "ndcg@10": 0.8172513963344923,
-      "precision@10": 0.6975,
-      "recall@10": 0.14676850069157238,
-      "f1@10": 0.1869206817800702,
-      "map": 0.45606298557963276,
+      "ndcg@10": 0.8141284438175644,
+      "precision@10": 0.6925,
+      "recall@10": 0.14654225634768098,
+      "f1@10": 0.18648778134716978,
+      "map": 0.45209597033661264,
       "judged_queries": 40.0,
-      "latency_mean_ms": 129.6525025003575
+      "latency_mean_ms": 130.65581000009843
     },
     "hybrid_prf_enabled": {
-      "ndcg@5": 0.8605177973965554,
-      "precision@5": 0.79,
-      "recall@5": 0.10238166647912172,
-      "f1@5": 0.13291646577982777,
-      "ndcg@10": 0.7932198338963217,
-      "precision@10": 0.685,
-      "recall@10": 0.140862798704842,
-      "f1@10": 0.17851005699337616,
-      "map": 0.4577275826884514,
+      "ndcg@5": 0.8606791192833537,
+      "precision@5": 0.795,
+      "recall@5": 0.10478294848500054,
+      "f1@5": 0.1362765085148705,
+      "ndcg@10": 0.7929160880148156,
+      "precision@10": 0.6799999999999999,
+      "recall@10": 0.1410030447784093,
+      "f1@10": 0.1785406125687859,
+      "map": 0.45453988178689386,
       "judged_queries": 40.0,
-      "latency_mean_ms": 282.85421250011495,
-      "latency_p95_ms": 406.2217650007365
+      "latency_mean_ms": 265.3248274999896,
+      "latency_p95_ms": 365.1450099998322
     }
   },
   "limitations": [
@@ -134,7 +134,7 @@
         "found@1": 0.25,
         "found@3": 0.5416666666666666,
         "found@10": 0.7916666666666666,
-        "mrr@10": 0.4272486772486772
+        "mrr@10": 0.42076719576719573
       },
       "bm25": {
         "found@1": 0.4583333333333333,
@@ -143,10 +143,10 @@
         "mrr@10": 0.579861111111111
       },
       "semantic": {
-        "found@1": 0.5833333333333334,
+        "found@1": 0.5416666666666666,
         "found@3": 0.6666666666666666,
         "found@10": 0.8333333333333334,
-        "mrr@10": 0.6503472222222222
+        "mrr@10": 0.6225694444444444
       },
       "hybrid_rrf": {
         "found@1": 0.5833333333333334,
@@ -164,7 +164,7 @@
         "found@1": 0.5416666666666666,
         "found@3": 0.7083333333333334,
         "found@10": 0.8333333333333334,
-        "mrr@10": 0.6377314814814815
+        "mrr@10": 0.6313657407407408
       }
     },
     "rankings": {
@@ -172,14 +172,14 @@
         "w01": [
           "mdn-invalid_const_assignment",
           "mdn-undeclared_var",
-          "mdn-no_properties",
           "so-17891226",
-          "mdn-class_ctor_no_new",
+          "mdn-no_properties",
+          "so-3887381",
+          "so-3327312",
+          "mdn-missing_initializer_in_const",
           "mdn-read-only",
           "so-32317154",
-          "so-3327312",
-          "mdn-cant_assign_to_property",
-          "mdn-missing_initializer_in_const"
+          "so-1143262"
         ],
         "w02": [
           "mdn-cant_access_lexical_declaration_before_init",
@@ -199,38 +199,39 @@
           "mdn-cant_be_converted_to_bigint_because_it_isnt_an_integer",
           "mdn-negative_repetition_count",
           "mdn-bigint_division_by_zero",
+          "so-36931415",
           "mdn-form_must_be_one_of",
           "mdn-bigint_negative_exponent",
-          "so-53995948",
-          "mdn-not_a_valid_code_point",
-          "mdn-invalid_array_length"
+          "so-8177073",
+          "mdn-not_a_valid_code_point"
         ],
         "w04": [
           "so-11616630",
           "mdn-cyclic_object_value",
+          "so-3887381",
+          "so-9252543",
+          "so-3327312",
           "mdn-class_ctor_no_new",
           "mdn-no_properties",
-          "mdn-cant_assign_to_property",
-          "so-3327312",
-          "mdn-builtin_ctor_no_new",
           "so-12309269",
-          "mdn-invalid_derived_return",
+          "mdn-cant_assign_to_property",
           "mdn-bigint_not_serializable"
         ],
         "w05": [
           "mdn-json_bad_parse",
+          "so-16327405",
+          "so-43189302",
           "mdn-rest_with_default",
+          "so-9777807",
           "so-47675478",
           "mdn-missing_curly_after_property_list",
-          "mdn-unexpected_token",
           "mdn-missing_initializer_in_const",
-          "mdn-missing_colon_after_property_id",
-          "mdn-missing_parenthesis_after_condition",
-          "mdn-hash_outside_class",
-          "mdn-missing_parenthesis_after_argument_list"
+          "mdn-unexpected_token",
+          "mdn-missing_colon_after_property_id"
         ],
         "w06": [
           "mdn-is_not_iterable",
+          "so-3887381",
           "mdn-cant_assign_to_property",
           "mdn-unexpected_type",
           "mdn-key_not_weakly_held",
@@ -238,7 +239,6 @@
           "mdn-constructor_cant_be_used_directly",
           "mdn-invalid_right_hand_side_instanceof_operand",
           "mdn-no_properties",
-          "mdn-not_a_constructor",
           "so-17054000"
         ],
         "w07": [
@@ -254,6 +254,7 @@
           "so-14455293"
         ],
         "w08": [
+          "so-8689184",
           "so-5487892",
           "mdn-reduce_of_empty_array_with_no_initial_value",
           "rust-e0584",
@@ -262,7 +263,6 @@
           "so-11295609",
           "so-18209625",
           "so-19828822",
-          "so-62336340",
           "rust-e0002"
         ],
         "w09": [
@@ -282,8 +282,8 @@
           "so-5487892",
           "so-63447",
           "so-1732348",
-          "so-6737840",
           "so-18209625",
+          "so-6737840",
           "so-1109061",
           "so-28329382",
           "so-5113374",
@@ -298,18 +298,18 @@
           "rust-e0091",
           "so-15524280",
           "so-41940663",
-          "rust-e0535",
-          "so-3002605"
+          "so-3002605",
+          "rust-e0535"
         ],
         "w12": [
           "mdn-cant_use_nullish_coalescing_unparenthesized",
-          "so-454854",
           "so-446835",
           "so-760210",
           "rust-e0267",
-          "mdn-cant_convert_bigint_to_number",
-          "so-193780",
+          "so-454854",
           "rust-e0595",
+          "so-193780",
+          "mdn-cant_convert_bigint_to_number",
           "so-12702548",
           "so-34571330"
         ],
@@ -323,7 +323,7 @@
           "rust-e0501",
           "rust-e0386",
           "so-1888779",
-          "rust-e0764"
+          "rust-e0713"
         ],
         "w14": [
           "rust-e0211",
@@ -345,9 +345,9 @@
           "mdn-private_double_initialization",
           "mdn-cant_set_prototype",
           "so-3327312",
-          "mdn-invalid_const_assignment",
           "mdn-cant_assign_to_property",
-          "rust-e0499"
+          "mdn-invalid_const_assignment",
+          "so-1400078"
         ],
         "w16": [
           "rust-e0310",
@@ -366,16 +366,16 @@
           "so-193780",
           "so-19960077",
           "rust-e0263",
-          "so-2600191",
           "so-17267417",
+          "so-2600191",
           "rust-e0800",
+          "so-920353",
           "mdn-undeclared_private_field_or_method",
-          "rust-e0405",
-          "so-920353"
+          "rust-e0405"
         ],
         "w18": [
-          "rust-e0310",
           "mdn-bad_return",
+          "rust-e0310",
           "so-13674031",
           "so-13851535",
           "rust-e0597",
@@ -387,8 +387,8 @@
         ],
         "w19": [
           "so-3327312",
-          "so-2591036",
           "so-34098326",
+          "so-2591036",
           "so-6115612",
           "so-1120109",
           "so-5016505",
@@ -416,10 +416,10 @@
           "rust-e0170",
           "rust-e0004",
           "rust-e0448",
-          "so-3327312",
           "rust-e0531",
+          "so-3327312",
           "rust-e0769",
-          "so-49925"
+          "rust-e0530"
         ],
         "w22": [
           "rust-e0204",
@@ -428,10 +428,10 @@
           "rust-e0428",
           "so-10485743",
           "rust-e0777",
-          "rust-e0069",
           "rust-e0062",
+          "rust-e0069",
           "rust-e0063",
-          "rust-e0206"
+          "rust-e0223"
         ],
         "w23": [
           "rust-e0697",
@@ -452,10 +452,10 @@
           "rust-e0062",
           "rust-e0428",
           "rust-e0124",
-          "so-7869592",
           "rust-e0026",
-          "rust-e0603",
-          "rust-e0616"
+          "so-7869592",
+          "rust-e0616",
+          "rust-e0603"
         ]
       },
       "bm25": {
@@ -466,10 +466,10 @@
           "mdn-undeclared_var",
           "mdn-no_properties",
           "so-32317154",
+          "so-370357",
+          "so-10851906",
           "mdn-cant_delete",
-          "mdn-cant_define_property_object_not_extensible",
-          "so-1143262",
-          "mdn-missing_initializer_in_const"
+          "so-1143262"
         ],
         "w02": [
           "mdn-cant_access_lexical_declaration_before_init",
@@ -486,14 +486,14 @@
         "w03": [
           "mdn-too_much_recursion",
           "mdn-resulting_string_too_large",
+          "so-8177073",
+          "so-36931415",
+          "so-38977929",
           "so-2184513",
-          "so-53995948",
           "mdn-invalid_array_length",
-          "mdn-not_a_valid_code_point",
-          "mdn-precision_range",
-          "so-37540028",
-          "mdn-form_must_be_one_of",
-          "mdn-cant_be_converted_to_bigint_because_it_isnt_an_integer"
+          "so-53995948",
+          "so-6809402",
+          "mdn-not_a_valid_code_point"
         ],
         "w04": [
           "so-11616630",
@@ -502,22 +502,22 @@
           "so-16586180",
           "so-50916422",
           "so-12309269",
+          "so-9252543",
           "mdn-get_set_missing_private",
           "mdn-not_a_constructor",
-          "so-66082397",
-          "so-7102754"
+          "so-66082397"
         ],
         "w05": [
           "mdn-json_bad_parse",
+          "so-43189302",
           "so-47675478",
+          "so-16327405",
+          "so-5074225",
+          "so-9777807",
           "mdn-string_literal_eol",
-          "mdn-unexpected_token",
           "mdn-missing_curly_after_property_list",
-          "mdn-hash_outside_class",
-          "so-58384179",
-          "mdn-missing_parenthesis_after_argument_list",
-          "mdn-missing_parenthesis_after_condition",
-          "mdn-import_decl_module_top_level"
+          "mdn-unexpected_token",
+          "mdn-hash_outside_class"
         ],
         "w06": [
           "mdn-is_not_iterable",
@@ -526,10 +526,10 @@
           "mdn-key_not_weakly_held",
           "mdn-invalid_right_hand_side_instanceof_operand",
           "mdn-not_a_constructor",
+          "so-3887381",
           "mdn-requires_global_regexp",
           "mdn-cant_convert_x_to_bigint",
-          "mdn-read-only",
-          "mdn-no_properties"
+          "mdn-read-only"
         ],
         "w07": [
           "so-37576685",
@@ -575,7 +575,7 @@
           "so-18209625",
           "so-1109061",
           "so-5515310",
-          "so-9899372",
+          "so-370357",
           "so-28329382",
           "so-5113374"
         ],
@@ -588,20 +588,20 @@
           "so-3002605",
           "so-48270127",
           "so-42291811",
-          "so-950087",
-          "so-41940663"
+          "so-41940663",
+          "so-950087"
         ],
         "w12": [
           "mdn-cant_use_nullish_coalescing_unparenthesized",
           "so-760210",
+          "so-1016814",
           "so-34571330",
+          "so-55749206",
           "so-446835",
           "so-173041",
+          "so-49836676",
           "so-309424",
-          "so-4261133",
-          "so-454854",
-          "so-66060487",
-          "mdn-cant_convert_bigint_to_number"
+          "so-4261133"
         ],
         "w13": [
           "rust-e0502",
@@ -620,12 +620,12 @@
           "rust-e0308",
           "rust-e0312",
           "rust-e0088",
-          "rust-e0106",
           "so-14289256",
-          "rust-e0271",
+          "rust-e0106",
           "rust-e0532",
-          "rust-e0214",
-          "rust-e0423"
+          "rust-e0271",
+          "rust-e0423",
+          "rust-e0214"
         ],
         "w15": [
           "rust-e0595",
@@ -657,11 +657,11 @@
           "mdn-invalid_const_assignment",
           "so-8898925",
           "so-193780",
+          "so-370357",
           "rust-e0509",
           "so-42648",
-          "so-501719",
           "so-17267417",
-          "so-43335962"
+          "so-2596670"
         ],
         "w18": [
           "rust-e0310",
@@ -677,15 +677,15 @@
         ],
         "w19": [
           "rust-e0617",
+          "so-10851906",
           "so-2591036",
           "rust-e0154",
           "so-22483555",
           "so-760210",
           "so-1517635",
-          "so-26003574",
           "so-6115612",
-          "so-5016505",
-          "rust-e0434"
+          "so-26003574",
+          "so-5016505"
         ],
         "w20": [
           "so-111102",
@@ -741,8 +741,8 @@
           "rust-e0025",
           "rust-e0446",
           "rust-e0445",
-          "mdn-get_set_missing_private",
           "rust-e0588",
+          "mdn-get_set_missing_private",
           "rust-e0204",
           "so-7869592",
           "rust-e0124"
@@ -775,51 +775,51 @@
         ],
         "w03": [
           "mdn-too_much_recursion",
+          "so-17192158",
           "mdn-invalid_array_length",
+          "so-21324940",
+          "so-38977929",
+          "so-6809402",
+          "so-1098643",
+          "so-8177073",
           "so-57030278",
-          "mdn-resulting_string_too_large",
-          "mdn-not_a_valid_code_point",
-          "rust-e0781",
-          "so-17256602",
-          "so-66060487",
-          "so-20036520",
-          "so-30081275"
+          "so-1798796"
         ],
         "w04": [
           "mdn-cyclic_object_value",
           "so-11616630",
+          "so-16573332",
+          "so-15170676",
+          "so-9156417",
           "so-50916422",
           "so-16586180",
           "mdn-json_bad_parse",
-          "so-34515173",
-          "so-49996456",
-          "mdn-bigint_not_serializable",
-          "so-12309269",
-          "so-7102754"
+          "so-46396827",
+          "so-34515173"
         ],
         "w05": [
           "mdn-json_bad_parse",
+          "so-9156417",
+          "so-16573332",
           "mdn-string_literal_eol",
+          "so-15170676",
           "so-12309269",
+          "so-46396827",
           "so-26646362",
           "so-50916422",
-          "mdn-missing_bracket_after_list",
-          "so-2428092",
-          "mdn-missing_parenthesis_after_argument_list",
-          "so-49996456",
-          "so-43064221"
+          "so-68331065"
         ],
         "w06": [
           "mdn-is_not_iterable",
+          "so-3887381",
           "mdn-invalid_for-of_initializer",
           "mdn-getter_only",
           "mdn-missing_curly_after_property_list",
           "mdn-constructor_cant_be_used_directly",
+          "so-5466618",
           "mdn-private_setter_only",
           "mdn-unexpected_type",
-          "so-16586180",
-          "mdn-read-only",
-          "mdn-cant_assign_to_property"
+          "so-16586180"
         ],
         "w07": [
           "mdn-bad_await",
@@ -903,19 +903,19 @@
           "rust-e0387",
           "rust-e0507",
           "rust-e0506",
-          "rust-e0595"
+          "so-13464152"
         ],
         "w14": [
+          "so-55449979",
+          "so-51252580",
           "rust-e0308",
           "so-2340281",
           "rust-e0283",
           "rust-e0455",
           "rust-e0575",
           "so-14727044",
-          "so-54496398",
-          "rust-e0565",
-          "rust-e0762",
-          "rust-e0428"
+          "so-16327405",
+          "so-54496398"
         ],
         "w15": [
           "rust-e0384",
@@ -945,25 +945,25 @@
           "mdn-strict_non_simple_params",
           "mdn-invalid_assignment_left-hand_side",
           "rust-e0503",
+          "so-16105485",
+          "so-9264763",
           "mdn-undeclared_var",
           "mdn-cant_access_lexical_declaration_before_init",
           "so-40349987",
-          "mdn-missing_name_after_dot_operator",
-          "mdn-invalid_const_assignment",
-          "mdn-no_variable_name",
-          "mdn-invalid_for-of_initializer"
+          "so-370357",
+          "so-41816973"
         ],
         "w18": [
           "rust-e0543",
           "so-26572661",
           "mdn-bad_break",
           "rust-e0549",
+          "so-65385500",
           "rust-e0722",
           "so-7082364",
           "rust-e0546",
           "mdn-bad_return",
-          "rust-e0226",
-          "so-17573190"
+          "rust-e0226"
         ],
         "w19": [
           "rust-e0658",
@@ -1065,15 +1065,15 @@
         ],
         "w03": [
           "mdn-too_much_recursion",
-          "mdn-resulting_string_too_large",
+          "so-38977929",
           "mdn-invalid_array_length",
+          "so-8177073",
+          "so-6809402",
+          "mdn-resulting_string_too_large",
           "mdn-not_a_valid_code_point",
           "mdn-precision_range",
-          "so-53995948",
           "so-20036520",
-          "so-10866195",
-          "mdn-bigint_negative_exponent",
-          "mdn-bigint_division_by_zero"
+          "so-10866195"
         ],
         "w04": [
           "so-11616630",
@@ -1090,17 +1090,18 @@
         "w05": [
           "mdn-json_bad_parse",
           "mdn-string_literal_eol",
+          "so-43189302",
           "mdn-missing_parenthesis_after_argument_list",
+          "so-16327405",
           "mdn-missing_curly_after_property_list",
-          "mdn-no_variable_name",
           "mdn-missing_bracket_after_list",
-          "mdn-unexpected_token",
+          "mdn-no_variable_name",
           "mdn-missing_formal_parameter",
-          "mdn-missing_parenthesis_after_condition",
-          "mdn-missing_colon_after_property_id"
+          "so-68331065"
         ],
         "w06": [
           "mdn-is_not_iterable",
+          "so-3887381",
           "mdn-unexpected_type",
           "mdn-cant_assign_to_property",
           "mdn-constructor_cant_be_used_directly",
@@ -1108,8 +1109,7 @@
           "mdn-read-only",
           "mdn-invalid_right_hand_side_instanceof_operand",
           "mdn-private_setter_only",
-          "mdn-cant_set_prototype",
-          "mdn-cant_delete"
+          "mdn-cant_set_prototype"
         ],
         "w07": [
           "so-37576685",
@@ -1130,10 +1130,10 @@
           "so-9329446",
           "so-2216052",
           "so-154059",
-          "so-8073673",
           "so-237104",
           "mdn-promise_any_all_rejected",
-          "so-679915"
+          "so-679915",
+          "so-4059147"
         ],
         "w09": [
           "so-120876",
@@ -1145,13 +1145,13 @@
           "so-357307",
           "so-38394015",
           "mdn-bad_super_call",
-          "mdn-class_ctor_no_new"
+          "so-285177"
         ],
         "w10": [
           "mdn-undeclared_var",
           "so-6737840",
-          "mdn-not_defined",
           "mdn-redeclared_parameter",
+          "mdn-not_defined",
           "mdn-identifier_after_number",
           "so-14220321",
           "so-5113374",
@@ -1178,9 +1178,9 @@
           "so-7868936",
           "rust-e0267",
           "rust-e0595",
+          "so-1016814",
           "so-723195",
           "so-760210",
-          "so-34571330",
           "so-7996695"
         ],
         "w13": [
@@ -1197,15 +1197,15 @@
         ],
         "w14": [
           "rust-e0308",
-          "so-14289256",
-          "rust-e0271",
           "so-14727044",
           "rust-e0326",
-          "rust-e0214",
+          "rust-e0271",
           "rust-e0281",
+          "rust-e0214",
           "rust-e0089",
           "rust-e0631",
-          "rust-e0211"
+          "so-55449979",
+          "so-51252580"
         ],
         "w15": [
           "rust-e0595",
@@ -1216,8 +1216,8 @@
           "rust-e0499",
           "rust-e0070",
           "rust-e0387",
-          "rust-e0596",
-          "rust-e0506"
+          "so-370357",
+          "rust-e0596"
         ],
         "w16": [
           "rust-e0106",
@@ -1226,19 +1226,19 @@
           "rust-e0310",
           "rust-e0312",
           "rust-e0226",
-          "rust-e0803",
           "rust-e0478",
+          "rust-e0803",
           "rust-e0772",
           "rust-e0496"
         ],
         "w17": [
           "mdn-invalid_const_assignment",
+          "so-370357",
           "mdn-not_defined",
           "so-40349987",
           "mdn-cant_access_lexical_declaration_before_init",
           "mdn-undeclared_private_field_or_method",
           "rust-e0603",
-          "rust-e0506",
           "mdn-invalid_assignment_left-hand_side",
           "mdn-strict_non_simple_params",
           "so-57673913"
@@ -1260,12 +1260,12 @@
           "rust-e0154",
           "rust-e0384",
           "rust-e0617",
-          "so-2591036",
+          "so-10851906",
           "rust-e0382",
-          "so-22483555",
+          "so-2591036",
           "rust-e0658",
-          "rust-e0745",
-          "so-760210"
+          "so-22483555",
+          "rust-e0745"
         ],
         "w20": [
           "rust-e0515",
@@ -1319,13 +1319,13 @@
           "rust-e0616",
           "rust-e0124",
           "rust-e0451",
-          "rust-e0446",
           "rust-e0560",
+          "rust-e0446",
           "rust-e0063",
           "rust-e0774",
-          "rust-e0615",
           "rust-e0610",
-          "rust-e0428"
+          "rust-e0615",
+          "rust-e0704"
         ]
       },
       "hybrid_weighted": {
@@ -1338,8 +1338,8 @@
           "mdn-invalid_assignment_left-hand_side",
           "mdn-not_defined",
           "mdn-cant_assign_to_property",
-          "mdn-no_variable_name",
-          "rust-e0070"
+          "rust-e0070",
+          "mdn-no_variable_name"
         ],
         "w02": [
           "mdn-cant_access_lexical_declaration_before_init",
@@ -1355,15 +1355,15 @@
         ],
         "w03": [
           "mdn-too_much_recursion",
+          "so-8177073",
           "mdn-resulting_string_too_large",
           "mdn-invalid_array_length",
-          "so-53995948",
-          "so-2184513",
-          "mdn-not_a_valid_code_point",
-          "mdn-precision_range",
-          "so-57030278",
-          "mdn-bigint_negative_exponent",
-          "so-20036520"
+          "so-38977929",
+          "so-6809402",
+          "so-17192158",
+          "so-36931415",
+          "so-21324940",
+          "so-2184513"
         ],
         "w04": [
           "mdn-cyclic_object_value",
@@ -1372,33 +1372,33 @@
           "so-50916422",
           "mdn-bigint_not_serializable",
           "so-12309269",
-          "mdn-json_bad_parse",
+          "so-16573332",
           "so-7102754",
-          "so-8270816",
-          "mdn-not_a_constructor"
+          "mdn-json_bad_parse",
+          "so-8270816"
         ],
         "w05": [
           "mdn-json_bad_parse",
-          "mdn-string_literal_eol",
+          "so-43189302",
           "so-47675478",
+          "mdn-string_literal_eol",
+          "so-16327405",
+          "so-9156417",
           "mdn-missing_parenthesis_after_argument_list",
-          "mdn-missing_curly_after_property_list",
-          "mdn-missing_bracket_after_list",
-          "mdn-unexpected_token",
-          "mdn-no_variable_name",
-          "mdn-missing_formal_parameter",
-          "mdn-hash_outside_class"
+          "so-5074225",
+          "so-16573332",
+          "so-9777807"
         ],
         "w06": [
           "mdn-is_not_iterable",
+          "so-3887381",
           "mdn-unexpected_type",
           "mdn-cant_assign_to_property",
           "mdn-getter_only",
           "mdn-constructor_cant_be_used_directly",
-          "mdn-read-only",
           "mdn-key_not_weakly_held",
+          "mdn-read-only",
           "mdn-invalid_right_hand_side_instanceof_operand",
-          "mdn-cant_set_prototype",
           "mdn-invalid_for-of_initializer"
         ],
         "w07": [
@@ -1410,8 +1410,8 @@
           "so-40140149",
           "so-951021",
           "so-42453683",
-          "rust-e0728",
-          "so-35612428"
+          "so-35612428",
+          "rust-e0728"
         ],
         "w08": [
           "mdn-reduce_of_empty_array_with_no_initial_value",
@@ -1465,13 +1465,13 @@
           "mdn-cant_use_nullish_coalescing_unparenthesized",
           "so-760210",
           "so-723195",
+          "so-1016814",
           "so-6558921",
-          "so-5487892",
           "so-7996695",
-          "so-7868936",
+          "so-5487892",
+          "rust-e0758",
           "so-34571330",
-          "so-446835",
-          "rust-e0758"
+          "so-55749206"
         ],
         "w13": [
           "rust-e0502",
@@ -1483,19 +1483,19 @@
           "rust-e0507",
           "rust-e0505",
           "rust-e0387",
-          "rust-e0595"
+          "rust-e0501"
         ],
         "w14": [
           "rust-e0308",
           "rust-e0211",
+          "so-55449979",
+          "so-51252580",
           "rust-e0312",
           "rust-e0088",
           "so-14289256",
-          "so-2340281",
           "rust-e0106",
-          "rust-e0283",
-          "rust-e0271",
-          "so-14727044"
+          "so-2340281",
+          "rust-e0271"
         ],
         "w15": [
           "rust-e0595",
@@ -1504,8 +1504,8 @@
           "rust-e0502",
           "rust-e0389",
           "rust-e0499",
-          "rust-e0070",
           "mdn-invalid_const_assignment",
+          "rust-e0070",
           "mdn-cant_set_prototype",
           "rust-e0387"
         ],
@@ -1522,16 +1522,16 @@
           "rust-e0088"
         ],
         "w17": [
+          "so-370357",
           "mdn-invalid_const_assignment",
           "so-4877931",
           "mdn-strict_non_simple_params",
           "mdn-invalid_assignment_left-hand_side",
-          "so-40349987",
           "rust-e0503",
-          "mdn-cant_access_lexical_declaration_before_init",
-          "mdn-undeclared_var",
-          "so-57673913",
-          "so-8898925"
+          "so-40349987",
+          "so-16105485",
+          "so-9264763",
+          "mdn-undeclared_var"
         ],
         "w18": [
           "rust-e0310",
@@ -1541,8 +1541,8 @@
           "rust-e0543",
           "rust-e0597",
           "rust-e0309",
-          "so-13674031",
           "rust-e0373",
+          "so-13674031",
           "rust-e0549"
         ],
         "w19": [
@@ -1553,8 +1553,8 @@
           "rust-e0384",
           "rust-e0382",
           "rust-e0697",
-          "so-2591036",
           "rust-e0580",
+          "so-10851906",
           "rust-e0154"
         ],
         "w20": [
@@ -1562,12 +1562,12 @@
           "so-111102",
           "so-62336340",
           "rust-e0745",
-          "rust-e0382",
           "rust-e0644",
+          "rust-e0382",
           "rust-e0584",
           "rust-e0572",
           "rust-e0777",
-          "rust-e0447"
+          "rust-e0373"
         ],
         "w21": [
           "rust-e0002",
@@ -1621,15 +1621,15 @@
       "hybrid_prf": {
         "w01": [
           "mdn-invalid_const_assignment",
-          "mdn-read-only",
-          "mdn-missing_initializer_in_const",
           "mdn-undeclared_var",
-          "mdn-invalid_assignment_left-hand_side",
-          "mdn-cant_redefine_property",
-          "mdn-not_a_constructor",
+          "mdn-read-only",
           "mdn-cant_assign_to_property",
+          "mdn-missing_initializer_in_const",
+          "mdn-invalid_assignment_left-hand_side",
+          "mdn-getter_only",
+          "mdn-cant_redefine_property",
           "mdn-not_a_function",
-          "mdn-get_set_missing_private"
+          "mdn-not_a_constructor"
         ],
         "w02": [
           "mdn-cant_access_lexical_declaration_before_init",
@@ -1645,15 +1645,15 @@
         ],
         "w03": [
           "mdn-too_much_recursion",
+          "so-38977929",
+          "so-6809402",
+          "so-8177073",
           "mdn-resulting_string_too_large",
           "mdn-invalid_array_length",
           "mdn-not_a_valid_code_point",
-          "so-53995948",
           "mdn-precision_range",
-          "mdn-bigint_negative_exponent",
-          "mdn-bigint_division_by_zero",
-          "mdn-negative_repetition_count",
-          "so-57030278"
+          "so-45621722",
+          "so-36931415"
         ],
         "w04": [
           "so-11616630",
@@ -1661,35 +1661,35 @@
           "mdn-bigint_not_serializable",
           "so-50916422",
           "mdn-json_bad_parse",
-          "so-16586180",
           "so-7102754",
+          "so-16586180",
           "so-12309269",
           "mdn-invalid_date",
           "so-4810841"
         ],
         "w05": [
           "mdn-json_bad_parse",
+          "so-9156417",
+          "so-43189302",
+          "mdn-string_literal_eol",
+          "so-16327405",
           "mdn-missing_bracket_after_list",
+          "so-68331065",
           "so-6578986",
-          "mdn-no_variable_name",
-          "so-50916422",
-          "mdn-unexpected_token",
           "so-12943819",
-          "mdn-missing_curly_after_property_list",
-          "mdn-missing_parenthesis_after_argument_list",
-          "mdn-missing_colon_after_property_id"
+          "mdn-missing_curly_after_property_list"
         ],
         "w06": [
           "mdn-is_not_iterable",
           "mdn-unexpected_type",
           "mdn-cant_assign_to_property",
           "mdn-getter_only",
+          "so-3887381",
           "mdn-read-only",
           "mdn-in_operator_no_object",
           "mdn-invalid_right_hand_side_instanceof_operand",
-          "mdn-not_a_function",
           "mdn-private_setter_only",
-          "mdn-constructor_cant_be_used_directly"
+          "mdn-not_a_function"
         ],
         "w07": [
           "so-37576685",
@@ -1749,19 +1749,19 @@
           "so-679915",
           "mdn-not_a_function",
           "mdn-function_label",
-          "so-5898656"
+          "so-1098040"
         ],
         "w12": [
           "mdn-cant_use_nullish_coalescing_unparenthesized",
+          "so-2043259",
+          "so-1016814",
           "so-760210",
           "so-723195",
           "so-6558921",
           "so-7996695",
           "rust-e0758",
-          "so-22483555",
-          "so-3327312",
-          "so-34571330",
-          "so-1559955"
+          "so-15520361",
+          "so-1720244"
         ],
         "w13": [
           "rust-e0502",
@@ -1771,20 +1771,20 @@
           "rust-e0389",
           "rust-e0503",
           "rust-e0387",
-          "rust-e0501",
           "rust-e0505",
+          "rust-e0501",
           "rust-e0507"
         ],
         "w14": [
           "rust-e0308",
           "rust-e0631",
-          "rust-e0087",
           "rust-e0089",
+          "rust-e0087",
           "rust-e0326",
-          "rust-e0582",
+          "rust-e0281",
           "rust-e0271",
-          "so-14289256",
           "rust-e0214",
+          "so-55449979",
           "rust-e0621"
         ],
         "w15": [
@@ -1812,16 +1812,16 @@
           "rust-e0637"
         ],
         "w17": [
+          "so-370357",
           "mdn-invalid_const_assignment",
           "mdn-invalid_for-of_initializer",
           "mdn-not_defined",
           "mdn-cant_access_lexical_declaration_before_init",
           "mdn-undeclared_var",
           "mdn-invalid_for-in_initializer",
+          "so-9264763",
           "rust-e0603",
-          "rust-e0070",
-          "mdn-redeclared_parameter",
-          "mdn-strict_non_simple_params"
+          "mdn-redeclared_parameter"
         ],
         "w18": [
           "mdn-bad_return",
@@ -1836,16 +1836,16 @@
           "rust-e0310"
         ],
         "w19": [
-          "so-22483555",
-          "rust-e0745",
           "rust-e0381",
-          "rust-e0658",
-          "so-760210",
-          "so-5016505",
-          "so-15520361",
+          "rust-e0045",
           "rust-e0384",
+          "rust-e0061",
+          "rust-e0743",
+          "so-10851906",
+          "rust-e0617",
           "rust-e0382",
-          "rust-e0697"
+          "rust-e0658",
+          "rust-e0745"
         ],
         "w20": [
           "rust-e0644",
@@ -1861,39 +1861,39 @@
         ],
         "w21": [
           "rust-e0002",
-          "rust-e0004",
-          "rust-e0532",
           "rust-e0170",
-          "rust-e0001",
-          "rust-e0164",
+          "rust-e0004",
+          "rust-e0530",
           "rust-e0638",
-          "rust-e0080",
-          "rust-e0448",
-          "rust-e0530"
+          "rust-e0023",
+          "rust-e0001",
+          "rust-e0532",
+          "rust-e0574",
+          "rust-e0164"
         ],
         "w22": [
           "rust-e0793",
           "rust-e0565",
-          "rust-e0774",
           "rust-e0206",
-          "rust-e0552",
+          "rust-e0774",
           "rust-e0322",
           "rust-e0184",
-          "rust-e0634",
           "rust-e0199",
-          "rust-e0197"
+          "rust-e0200",
+          "rust-e0691",
+          "rust-e0326"
         ],
         "w23": [
           "rust-e0373",
           "rust-e0501",
           "rust-e0500",
-          "rust-e0595",
           "rust-e0382",
+          "rust-e0595",
           "rust-e0504",
-          "rust-e0596",
           "rust-e0040",
-          "rust-e0525",
-          "rust-e0499"
+          "rust-e0596",
+          "rust-e0477",
+          "rust-e0525"
         ],
         "w24": [
           "rust-e0616",

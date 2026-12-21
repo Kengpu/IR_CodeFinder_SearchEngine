@@ -1,17 +1,17 @@
 {
-  "total_documents": 3331,
+  "total_documents": 3432,
   "dropped_no_answer_or_short": 2460,
   "schema_validation_errors": 0,
   "dedup": {
     "exact_duplicates_removed": 0,
     "near_duplicates_removed": 0,
-    "kept": 3331
+    "kept": 3432
   },
-  "documents_with_error_message": 1108,
-  "documents_with_code_example": 3089,
+  "documents_with_error_message": 1204,
+  "documents_with_code_example": 3190,
   "languages": {
+    "python": 624,
     "javascript": 599,
-    "python": 523,
     "rust": 475,
     "java": 275,
     "sql": 242,
@@ -34,13 +34,13 @@
   "technologies": {
     "git": 122,
     "node.js": 121,
-    "pandas": 116,
+    "pandas": 119,
+    "django": 110,
     "flask": 108,
     "ruby-on-rails": 108,
     "vue.js": 106,
     "postgresql": 104,
     "mysql": 103,
-    "django": 103,
     "numpy": 102,
     "angular": 98,
     "reactjs": 98,
@@ -54,8 +54,8 @@
     "react": 29,
     "express": 12,
     "webpack": 9,
+    "pip": 8,
     "laravel": 6,
-    "pip": 5,
     "matplotlib": 5,
     "pytorch": 1,
     "tensorflow": 1,
@@ -64,7 +64,7 @@
   "distinct_languages": 20,
   "distinct_technologies": 28,
   "sources": {
-    "stackoverflow": 2725,
+    "stackoverflow": 2826,
     "developer.mozilla.org": 131,
     "doc.rust-lang.org": 475
   },

@@ -4,16 +4,20 @@
 
 This is the run saved in `data/evaluation/results/`, after adding 606 crawled MDN and Rust pages and splitting dotted names in the tokenizer. Queries and qrels are unchanged.
 
-| Mode | NDCG@5 | NDCG@10 | MAP | Recall@5 | Recall@10 | Mean (ms) | p95 (ms) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| tfidf | 0.7800 | 0.7123 | 0.3832 | 0.0885 | 0.1232 | 198.61 | 270.74 |
-| bm25 | 0.8475 | 0.7778 | 0.3843 | 0.0945 | 0.1308 | 193.28 | 286.18 |
-| semantic | 0.8713 | 0.8078 | 0.4508 | 0.1023 | 0.1485 | 76.66 | 116.90 |
-| hybrid_rrf | 0.8805 | 0.8173 | 0.4561 | 0.1035 | 0.1468 | 456.58 | 1252.91 |
-| hybrid_weighted | 0.8895 | 0.8262 | 0.4720 | 0.1055 | 0.1527 | 413.17 | 740.28 |
-| hybrid_prf | 0.8605 | 0.7932 | 0.4577 | 0.1024 | 0.1409 | 507.15 | 639.10 |
+| Mode | NDCG@5 | NDCG@10 | MAP | Precision@10 | Recall@10 | F1@10 | Mean (ms) | p95 (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| tfidf | 0.7975 | 0.7382 | 0.3533 | 0.5750 | 0.1242 | 0.1531 | 109.54 | 144.86 |
+| bm25 | 0.8475 | 0.7778 | 0.3843 | 0.6075 | 0.1308 | 0.1626 | 114.26 | 191.44 |
+| semantic | 0.8713 | 0.8078 | 0.4508 | 0.6950 | 0.1485 | 0.1870 | 31.38 | 41.80 |
+| hybrid_rrf | 0.8805 | 0.8173 | 0.4561 | 0.6975 | 0.1468 | 0.1869 | 168.67 | 232.71 |
+| hybrid_weighted | 0.8895 | 0.8262 | 0.4720 | 0.7225 | 0.1527 | 0.1955 | 162.60 | 214.19 |
+| hybrid_prf | 0.8605 | 0.7932 | 0.4577 | 0.6850 | 0.1409 | 0.1785 | 300.56 | 463.35 |
 
-The lexical modes are level with the earlier run and the semantic and hybrid modes lose 0.004 to 0.012 NDCG@10. All 40 queries come from Stack Overflow documents, and crawled pages have no relevance labels, so each one that enters a top 10 counts as wrong (22 of 400 places for `hybrid_rrf`). These queries therefore cannot show the gain on Rust and MDN errors. Judging new queries for those pages is the next step. Latency was measured on a busier machine and should not be compared with the earlier run.
+**Precision, Recall and F1.** Precision@10 is the share of the ten results that are relevant, Recall@10 is the share of all relevant documents found, and F1 is their harmonic mean, calculated per query and then averaged. Recall and F1 look low because a query has 80 relevant documents on average, so ten results can never find most of them. Compare them between methods, not against 1.0.
+
+**TF-IDF now uses cosine similarity.** Before, it added up the matching weights. On the same data, cosine raised NDCG@10 from 0.7123 to 0.7382 and lowered MAP from 0.3832 to 0.3533: the top ten improved, but relevant documents further down moved lower. BM25 is still ahead on every metric.
+
+BM25 is level with the earlier run and the semantic and hybrid modes lose 0.004 to 0.012 NDCG@10. All 40 queries come from Stack Overflow documents, and crawled pages have no relevance labels, so each one that enters a top 10 counts as wrong (22 of 400 places for `hybrid_rrf`). These queries therefore cannot show the gain on Rust and MDN errors. Judging new queries for those pages is the next step. Latency depends on what else the machine is doing, so do not compare it with the earlier run.
 
 The link graph from `--graph-only` now has 3,331 nodes and 66,545 edges.
 

@@ -15,8 +15,11 @@ The implementation uses log-scaled term frequency and smoothed inverse document 
 ```text
 TF(t,d)  = 1 + ln(tf(t,d))
 IDF(t)   = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5))
-score(q,d) = sum_t TF(t,d) * IDF(t) * qtf(t)
+w(t,d)   = TF(t,d) * IDF(t)
+cos(q,d) = sum_t w(t,q) * w(t,d) / (|q| * |d|)
 ```
+
+The query and each document are vectors of these weights. Cosine compares their direction, not their length, so a long document does not win only because it contains more words. A score of 1 means the same direction and 0 means no shared terms. Document lengths `|d|` are computed once from the postings. Tests check the scores against a cosine calculated over the whole vocabulary.
 
 The postings implementation scores only documents containing query terms. A configurable smoothing value stabilizes ubiquitous/rare terms.
 

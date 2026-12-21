@@ -12,7 +12,7 @@ const modes: Array<{ value: SearchMode; label: string; description: string }> = 
   { value: 'hybrid_weighted', label: 'Hybrid (weighted)', description: 'Combines BM25 and semantic scores.' },
   { value: 'hybrid_prf', label: 'Hybrid + PRF', description: 'Expands the query using terms from the top results.' },
   { value: 'bm25', label: 'BM25', description: 'Matches words, adjusted for document length.' },
-  { value: 'tfidf', label: 'TF-IDF', description: 'Matches words, weighted by how rare they are.' },
+  { value: 'tfidf', label: 'TF-IDF', description: 'Matches words, weighted by how rare they are, and compares with cosine similarity.' },
   { value: 'semantic', label: 'Semantic', description: 'Matches meaning using embeddings.' },
   { value: 'boolean', label: 'Boolean', description: 'Use AND, OR and NOT in capitals, e.g. python AND NOT django.' },
 ]

@@ -89,11 +89,12 @@ def run_evaluation(*, output_path: Path | None = None,
         stream.write(f"Documents: {report['dataset_documents']}  \n")
         stream.write(f"Queries: {report['evaluation_query_count']}  \n")
         stream.write("Judgments: deterministic seed qrels, not expert human judgments.\n\n")
-        stream.write("| Mode | NDCG@10 | MAP | Recall@10 | Mean latency (ms) | p95 latency (ms) |\n")
-        stream.write("|---|---:|---:|---:|---:|---:|\n")
+        stream.write("| Mode | NDCG@10 | MAP | Precision@10 | Recall@10 | F1@10 | Mean latency (ms) | p95 latency (ms) |\n")
+        stream.write("|---|---:|---:|---:|---:|---:|---:|---:|\n")
         for mode, metrics in mode_reports.items():
             stream.write(f"| {mode} | {metrics.get('ndcg@10', 0):.4f} | "
-                         f"{metrics.get('map', 0):.4f} | {metrics.get('recall@10', 0):.4f} | "
+                         f"{metrics.get('map', 0):.4f} | {metrics.get('precision@10', 0):.4f} | "
+                         f"{metrics.get('recall@10', 0):.4f} | {metrics.get('f1@10', 0):.4f} | "
                          f"{metrics.get('latency_mean_ms', 0):.2f} | "
                          f"{metrics.get('latency_p95_ms', 0):.2f} |\n")
         stream.write("\n## Limitations\n\n")

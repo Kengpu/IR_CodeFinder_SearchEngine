@@ -4,7 +4,7 @@ import unittest
 
 from app.evaluation.graph import build_document_graph, hits, pagerank
 from app.evaluation.metrics import (average_precision, evaluate_query_set,
-                                     ndcg_at_k, recall_at_k)
+                                     f1_at_k, ndcg_at_k, precision_at_k, recall_at_k)
 from app.evaluation.dataset import (create_qrels, create_evaluation_queries,
                                      distinctive_error_terms, usable_error_text)
 from app.models.document import Document
@@ -141,8 +141,18 @@ class MetricTests(unittest.TestCase):
         self.assertAlmostEqual(recall_at_k(ranked, qrels, 1), .5)
         self.assertEqual(ndcg_at_k([], {}, 10), 0.0)
         self.assertEqual(evaluate_query_set({"q": []}, {"q": {} }),
-                         {"ndcg@5": 0.0, "recall@5": 0.0, "ndcg@10": 0.0,
-                          "recall@10": 0.0, "map": 0.0})
+                         {f"{name}@{k}": 0.0 for k in (5, 10)
+                          for name in ("ndcg", "precision", "recall", "f1")} | {"map": 0.0})
+
+    def test_precision_and_f1_lecture_example(self):
+        """Evaluation lecture, slide 11: 2 of the top 3 are relevant, 2 relevant in total."""
+        ranked, qrels = ["a", "x", "b"], {"a": 1, "b": 1, "x": 0}
+        self.assertAlmostEqual(precision_at_k(ranked, qrels, 3), 2 / 3)
+        self.assertAlmostEqual(recall_at_k(ranked, qrels, 3), 1.0)
+        self.assertAlmostEqual(f1_at_k(ranked, qrels, 3), .8)
+        # Missing results count against precision; no relevant results gives F1 zero.
+        self.assertAlmostEqual(precision_at_k(["a"], qrels, 5), .2)
+        self.assertEqual(f1_at_k(["x"], qrels, 3), 0.0)
 
     def test_query_set_macro_metrics(self):
         metrics = evaluate_query_set({"q1": ["a"], "q2": ["z"]},

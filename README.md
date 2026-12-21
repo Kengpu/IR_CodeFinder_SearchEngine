@@ -90,7 +90,7 @@ Implemented features include:
 - Evaluation query and relevance judgment preparation.
 - NDCG@K calculation.
 - Mean Average Precision (MAP).
-- Recall@K calculation.
+- Precision@K, Recall@K and F1@K calculation.
 - Search latency measurement.
 - PRF ablation experiments.
 - PageRank analysis.
@@ -339,7 +339,7 @@ CodeFinder supports seven search modes:
 
 | Mode | Implementation |
 |---|---|
-| `tfidf` | Log-TF and smoothed IDF over postings |
+| `tfidf` | Log-TF and smoothed IDF, ranked by cosine similarity |
 | `bm25` | Robertson–Sparck Jones IDF with configurable `k1` and `b` |
 | `boolean` | Explicit and implicit AND, OR, and NOT with parentheses |
 | `semantic` | Normalized Sentence Transformer embeddings with FAISS cosine similarity |

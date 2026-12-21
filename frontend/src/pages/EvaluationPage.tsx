@@ -16,7 +16,9 @@ const modeNames: Record<string, string> = {
 const columns: Array<{ key: string; label: string; digits: number; lowerIsBetter?: boolean }> = [
   { key: 'ndcg@10', label: 'NDCG@10', digits: 3 },
   { key: 'map', label: 'MAP', digits: 3 },
+  { key: 'precision@10', label: 'Precision@10', digits: 3 },
   { key: 'recall@10', label: 'Recall@10', digits: 3 },
+  { key: 'f1@10', label: 'F1@10', digits: 3 },
   { key: 'latency_p95_ms', label: 'p95 time (ms)', digits: 0, lowerIsBetter: true },
 ]
 

@@ -1,7 +1,8 @@
 """Lexical retrieval: TF-IDF, BM25, and Boolean search (LEX-02..09).
 
 Both ranked algorithms are implemented directly against the project's
-inverted index. TF-IDF uses log-scaled TF and smoothed IDF; BM25 uses the
+inverted index. TF-IDF uses log-scaled TF and smoothed IDF and ranks by cosine
+similarity between the query and document vectors; BM25 uses the
 standard Robertson-Sparck Jones IDF with configurable k1/b. Scores are
 un-normalized internally and min-max normalized by SearchPipeline for fusion.
 """
@@ -39,6 +40,7 @@ class LexicalSearcher:
         self.k1 = k1
         self.b = b
         self.tfidf_smoothing = tfidf_smoothing
+        self._tfidf_norms: dict[str, float] | None = None
 
     @property
     def document_count(self) -> int:
@@ -71,32 +73,51 @@ class LexicalSearcher:
         return SearchHit(doc_id, float(score), explanation, snippet)
 
     # ------------------------------------------------------------------
-    # TF-IDF (from scratch)
+    # TF-IDF with cosine similarity (from scratch)
     # ------------------------------------------------------------------
+    def _tfidf_idf(self, df: int) -> float:
+        # Smoothed IDF avoids zero/negative values for ubiquitous terms.
+        return math.log(1.0 + (self.document_count - df + self.tfidf_smoothing) /
+                        (df + self.tfidf_smoothing))
+
+    def tfidf_norms(self) -> dict[str, float]:
+        """Length |d| of every document's TF-IDF vector, computed once."""
+        if self._tfidf_norms is None:
+            squares: dict[str, float] = {}
+            for postings in self.index.postings.values():
+                idf = self._tfidf_idf(len(postings))
+                for doc_id, posting in postings.items():
+                    weight = (1.0 + math.log(posting.tf)) * idf
+                    squares[doc_id] = squares.get(doc_id, 0.0) + weight * weight
+            self._tfidf_norms = {doc_id: math.sqrt(total) for doc_id, total in squares.items()}
+        return self._tfidf_norms
+
     def tfidf(self, query: str, *, top_k: int = 10,
               language: str | None = None, technology: str | None = None,
               allowed_ids: set[str] | None = None) -> list[SearchHit]:
+        """Rank by cos(q, d) = (q . d) / (|q| |d|), so long documents gain nothing from length."""
         terms = self._terms(query)
         if not terms or self.document_count == 0:
             return []
         allowed = self._allowed(language, technology, allowed_ids)
-        qtf = Counter(terms)
+        # The query is a TF-IDF vector too. Terms outside the vocabulary have no weight.
+        query_vector = {
+            term: (1.0 + math.log(count)) * self._tfidf_idf(len(self.index.postings[term]))
+            for term, count in Counter(terms).items() if self.index.postings.get(term)}
+        query_norm = math.sqrt(sum(weight * weight for weight in query_vector.values()))
+        if query_norm == 0:
+            return []
+        doc_norms = self.tfidf_norms()
         scores: dict[str, float] = {}
         term_contrib: dict[str, dict[str, float]] = {}
-        n = self.document_count
-        for term, qcount in qtf.items():
-            postings = self.index.postings.get(term, {})
-            df = len(postings)
-            if df == 0:
-                continue
-            # Smoothed IDF avoids zero/negative values for ubiquitous terms.
-            idf = math.log(1.0 + (n - df + self.tfidf_smoothing) /
-                           (df + self.tfidf_smoothing))
+        for term, query_weight in query_vector.items():
+            postings = self.index.postings[term]
+            idf = self._tfidf_idf(len(postings))
             for doc_id, posting in postings.items():
                 if allowed is not None and doc_id not in allowed:
                     continue
-                tf_weight = 1.0 + math.log(posting.tf) if posting.tf > 0 else 0.0
-                contribution = tf_weight * idf * qcount
+                doc_weight = (1.0 + math.log(posting.tf)) * idf
+                contribution = query_weight * doc_weight / (query_norm * doc_norms[doc_id])
                 scores[doc_id] = scores.get(doc_id, 0.0) + contribution
                 term_contrib.setdefault(doc_id, {})[term] = contribution
         hits = []
@@ -108,7 +129,7 @@ class LexicalSearcher:
                 "method": "tfidf",
                 "matched_terms": list(contrib),
                 "term_contributions": {k: round(v, 6) for k, v in contrib.items()},
-                "reason": f"Matched {len(contrib)} query term(s) using TF-IDF.",
+                "reason": f"Matched {len(contrib)} query term(s) using TF-IDF cosine similarity.",
             }))
         hits.sort(key=lambda h: (-h.score, h.doc_id))
         return hits[:top_k]

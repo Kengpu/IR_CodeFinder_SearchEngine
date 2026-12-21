@@ -28,7 +28,8 @@ def build_document_graph(docs: list[Document], *, max_neighbors: int = 20,
         features.update(f"tech:{tech.casefold()}" for tech in doc.technologies)
         if doc.language:
             features.add(f"lang:{doc.language.casefold()}")
-        error_terms = tokenize(doc.error_message or "", remove_stopwords=False)
+        error_terms = tokenize(doc.error_message or "", remove_stopwords=False,
+                               split_identifiers=False)
         features.update(f"err:{canonical_token(term)}" for term in error_terms
                         if len(term) >= 3 and any(ch.isalpha() for ch in term))
         doc_features[doc.doc_id] = features

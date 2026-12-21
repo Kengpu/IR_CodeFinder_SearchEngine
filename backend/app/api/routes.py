@@ -2,21 +2,26 @@
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
+import httpx
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from .. import config
 from ..indexing.tokenizer import tokenize
-from ..models.api import (DocumentResponse, EvaluationResponse, HealthResponse,
+from ..models.api import (AnswerResponse, AnswerSource, DocumentResponse, EvaluationResponse, HealthResponse,
                           SearchResponse, SearchResponseDocument, SimilarResponse)
 from ..ranking.fusion import rank_explanation
 from ..retrieval.lexical import SearchHit
 from ..utils.text import highlight_text
+from ..services.llm import LLMConfigurationError, LLMError, create_llm_client
+from ..services.rag import answer_question
 from ..services.search_pipeline import SEARCH_MODES, SearchPipeline
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 
 def _pipeline(request: Request) -> SearchPipeline:
@@ -104,6 +109,43 @@ def search(
     results = [_serialize_hit(pipeline, hit, q) for hit in result.hits]
     return SearchResponse(query=q, mode=result.mode, results=results,
                           total=len(results), metadata=result.metadata)
+
+
+@router.get("/answer", response_model=AnswerResponse, tags=["search"])
+async def answer(
+    request: Request,
+    q: str = Query(..., min_length=1, max_length=2000, description="Error text or developer question"),
+    language: str | None = Query(None, max_length=40),
+    technology: str | None = Query(None, max_length=80),
+) -> AnswerResponse:
+    """Answer from the retrieved documents with an LLM, citing them by number (RAG)."""
+    q = q.strip()
+    if not q:
+        raise HTTPException(status_code=422, detail="Query cannot be blank")
+    pipeline = _pipeline(request)
+    try:
+        client = getattr(request.app.state, "llm_client", None) or create_llm_client()
+        result = await answer_question(pipeline, client, q, language=language, technology=technology)
+    except (LLMConfigurationError, httpx.ConnectError) as exc:
+        logger.warning("LLM not available: %s", exc)
+        raise HTTPException(status_code=503, detail=(
+            "AI answers are not set up on this computer. See the README. Search still works.")) from exc
+    except httpx.TimeoutException as exc:
+        raise HTTPException(status_code=504, detail="The AI took too long to answer. Try again.") from exc
+    except (LLMError, httpx.HTTPError, ValueError) as exc:
+        # The provider's own message can hold account details, so it stays in the log.
+        logger.warning("LLM request failed: %s", exc)
+        detail = "The AI could not answer right now."
+        if "(429)" in str(exc):
+            detail = "The AI usage limit was reached. Try again later."
+        elif "(503)" in str(exc):
+            detail = "The AI service is busy. Try again in a moment."
+        raise HTTPException(status_code=502, detail=detail) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return AnswerResponse(query=q, answer=result.answer, model=result.model, sources=[
+        AnswerSource(number=s.index, doc_id=s.doc_id, title=s.title, source_url=s.source_url,
+                     cited=s.index in result.cited) for s in result.sources])
 
 
 @router.get("/documents/{document_id}", response_model=DocumentResponse, tags=["documents"])

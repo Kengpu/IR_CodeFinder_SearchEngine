@@ -17,6 +17,7 @@ import hashlib
 import json
 import re
 import time
+from collections import Counter
 from pathlib import Path
 
 from .. import config
@@ -95,10 +96,11 @@ def extract_document(question: dict, answers: list[dict] | None) -> Document | N
     body_text = html_to_text(question.get("body", ""))
     code_blocks = extract_code_blocks(question.get("body", ""))
 
-    # Choose the best answer: accepted answer wins, else highest score.
+    # Choose the best answer: accepted answer wins, else highest score. An
+    # accepted answer that readers voted below zero is not treated as best.
     best = None
     if answers:
-        accepted = [a for a in answers if a.get("is_accepted")]
+        accepted = [a for a in answers if a.get("is_accepted") and a.get("score", 0) >= 0]
         pool = accepted or sorted(answers, key=lambda a: a.get("score", 0), reverse=True)
         best = pool[0] if pool else None
     if best is None:
@@ -230,8 +232,12 @@ def deduplicate(docs: list[Document], near_dup_threshold: float = 0.85) -> tuple
 # ----------------------------------------------------------------------
 # Pipeline: raw -> corpus
 # ----------------------------------------------------------------------
-def build_corpus(raw_path: Path | None = None, out_path: Path | None = None) -> dict:
-    """Full extraction pipeline. Returns dataset statistics (IDX-07)."""
+def build_corpus(raw_path: Path | None = None, out_path: Path | None = None,
+                 *, include_web: bool = False) -> dict:
+    """Full extraction pipeline. Returns dataset statistics (IDX-07).
+
+    ``include_web`` also merges the crawled pages (see ``web_extract``).
+    """
     raw_path = raw_path or (config.RAW_DIR / "stackexchange_raw.jsonl")
     out_path = out_path or config.CORPUS_PATH
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -277,6 +283,11 @@ def build_corpus(raw_path: Path | None = None, out_path: Path | None = None) -> 
         else:
             candidates.append(doc)
 
+    if include_web:
+        from .web_extract import WEB_CORPUS_PATH
+        with open(WEB_CORPUS_PATH, encoding="utf-8") as f:
+            candidates.extend(Document.model_validate_json(line) for line in f if line.strip())
+
     valid, errors = validate_documents(candidates)
     kept, dedup_stats = deduplicate(valid)
 
@@ -316,12 +327,13 @@ def dataset_stats(docs: list[Document], dropped: int, errors: list[dict],
         "technologies": dict(sorted(tech_counts.items(), key=lambda kv: -kv[1])),
         "distinct_languages": len(lang_counts),
         "distinct_technologies": len(tech_counts),
-        "sources": {"stackoverflow.com": len(docs)},
-        "license": "CC BY-SA 4.0 (Stack Exchange content, attributed via source_url)",
+        "sources": dict(Counter(d.source_site for d in docs)),
+        "license": "Recorded per document in the license field, attributed via source_url",
     }
 
 
 if __name__ == "__main__":
     config.ensure_dirs()
-    s = build_corpus()
+    from .web_extract import WEB_CORPUS_PATH
+    s = build_corpus(include_web=WEB_CORPUS_PATH.exists())
     print(json.dumps(s, indent=2))

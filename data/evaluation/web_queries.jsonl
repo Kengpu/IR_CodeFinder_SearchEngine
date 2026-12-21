@@ -1,0 +1,24 @@
+{"query_id": "w01", "query": "Uncaught TypeError: Assignment to constant variable.", "query_type": "exact_error", "language": "javascript", "relevant": ["mdn-invalid_const_assignment"]}
+{"query_id": "w02", "query": "Uncaught ReferenceError: Cannot access 'total' before initialization", "query_type": "exact_error", "language": "javascript", "relevant": ["mdn-cant_access_lexical_declaration_before_init"]}
+{"query_id": "w03", "query": "RangeError: Maximum call stack size exceeded", "query_type": "exact_error", "language": "javascript", "relevant": ["mdn-too_much_recursion"]}
+{"query_id": "w04", "query": "TypeError: Converting circular structure to JSON", "query_type": "exact_error", "language": "javascript", "relevant": ["mdn-cyclic_object_value"]}
+{"query_id": "w05", "query": "SyntaxError: Unexpected end of JSON input", "query_type": "exact_error", "language": "javascript", "relevant": ["mdn-json_bad_parse"]}
+{"query_id": "w06", "query": "TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))", "query_type": "exact_error", "language": "javascript", "relevant": ["mdn-is_not_iterable"]}
+{"query_id": "w07", "query": "await doesn't work inside my normal function javascript", "query_type": "plain_words", "language": "javascript", "relevant": ["mdn-bad_await"]}
+{"query_id": "w08", "query": "javascript reduce crashes when the array is empty", "query_type": "plain_words", "language": "javascript", "relevant": ["mdn-reduce_of_empty_array_with_no_initial_value"]}
+{"query_id": "w09", "query": "my child class constructor fails when I use this before calling the parent", "query_type": "plain_words", "language": "javascript", "relevant": ["mdn-super_not_called"]}
+{"query_id": "w10", "query": "javascript says my variable is not a function when I call it", "query_type": "plain_words", "language": "javascript", "relevant": ["mdn-not_a_function"]}
+{"query_id": "w11", "query": "javascript code after return never runs", "query_type": "plain_words", "language": "javascript", "relevant": ["mdn-stmt_after_return"]}
+{"query_id": "w12", "query": "why can't I mix ?? and || in one line", "query_type": "plain_words", "language": "javascript", "relevant": ["mdn-cant_use_nullish_coalescing_unparenthesized"]}
+{"query_id": "w13", "query": "error: cannot borrow `list` as mutable because it is also borrowed as immutable", "query_type": "exact_error", "language": "rust", "relevant": ["rust-e0502"]}
+{"query_id": "w14", "query": "error: mismatched types expected `String`, found `&str`", "query_type": "exact_error", "language": "rust", "relevant": ["rust-e0308"]}
+{"query_id": "w15", "query": "error: cannot assign twice to immutable variable `count`", "query_type": "exact_error", "language": "rust", "relevant": ["rust-e0384"]}
+{"query_id": "w16", "query": "error: missing lifetime specifier", "query_type": "exact_error", "language": "rust", "relevant": ["rust-e0106"]}
+{"query_id": "w17", "query": "error: cannot find value `total` in this scope", "query_type": "exact_error", "language": "rust", "relevant": ["rust-e0425"]}
+{"query_id": "w18", "query": "error: `score` does not live long enough", "query_type": "exact_error", "language": "rust", "relevant": ["rust-e0597"]}
+{"query_id": "w19", "query": "rust can't use a variable again after passing it to a function", "query_type": "plain_words", "language": "rust", "relevant": ["rust-e0382"]}
+{"query_id": "w20", "query": "rust return a reference to a variable created inside the function", "query_type": "plain_words", "language": "rust", "relevant": ["rust-e0515"]}
+{"query_id": "w21", "query": "rust match doesn't cover all the enum cases", "query_type": "plain_words", "language": "rust", "relevant": ["rust-e0004"]}
+{"query_id": "w22", "query": "rust struct that contains itself", "query_type": "plain_words", "language": "rust", "relevant": ["rust-e0072"]}
+{"query_id": "w23", "query": "rust thread closure uses a variable that might be gone", "query_type": "plain_words", "language": "rust", "relevant": ["rust-e0373"]}
+{"query_id": "w24", "query": "rust can't read a private field of a struct from another module", "query_type": "plain_words", "language": "rust", "relevant": ["rust-e0616"]}

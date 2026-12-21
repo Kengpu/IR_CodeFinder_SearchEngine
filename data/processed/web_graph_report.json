@@ -1,0 +1,1057 @@
+{
+  "whole_graph": {
+    "nodes": 1015,
+    "crawled_nodes": 651,
+    "edges": 1490,
+    "edges_between_crawled_pages": 660,
+    "weak_component_sizes": [
+      609,
+      406
+    ],
+    "dangling_crawled": 413,
+    "dangling_unfetched": 364,
+    "in_degree_histogram": {
+      "0": 2,
+      "1": 865,
+      "2": 81,
+      "3": 17,
+      "4": 12,
+      "5": 16,
+      "6": 5,
+      "7": 6,
+      "8": 1,
+      "9": 3,
+      "11": 2,
+      "12": 1,
+      "16": 1,
+      "18": 1,
+      "37": 1,
+      "72": 1
+    },
+    "out_degree_histogram": {
+      "0": 777,
+      "1": 79,
+      "2": 29,
+      "3": 21,
+      "4": 37,
+      "5": 20,
+      "6": 19,
+      "7": 15,
+      "8": 5,
+      "9": 4,
+      "10": 1,
+      "11": 1,
+      "12": 1,
+      "13": 1,
+      "16": 2,
+      "18": 1,
+      "133": 1,
+      "518": 1
+    },
+    "pagerank_top": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError",
+        "score": 0.013166,
+        "links_in": 72,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError",
+        "score": 0.005498,
+        "links_in": 37,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+        "score": 0.004312,
+        "links_in": 5,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions",
+        "score": 0.003728,
+        "links_in": 18,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/cargo/index.html",
+        "score": 0.003613,
+        "links_in": 5,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/reference/attributes/codegen.html",
+        "score": 0.003613,
+        "links_in": 4,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/reference/expressions/operator-expr.html",
+        "score": 0.003613,
+        "links_in": 4,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/book/appendix-07-nightly-rust.html",
+        "score": 0.003264,
+        "links_in": 7,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://rustc-dev-guide.rust-lang.org/stability.html",
+        "score": 0.003264,
+        "links_in": 7,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RangeError",
+        "score": 0.003084,
+        "links_in": 12,
+        "links_out": 0,
+        "crawled": false
+      }
+    ],
+    "pagerank_top_crawled": [
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0072.html",
+        "score": 0.001171,
+        "links_in": 2,
+        "links_out": 0,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Label_not_found",
+        "score": 0.001004,
+        "links_in": 3,
+        "links_out": 4,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Redeclared_parameter",
+        "score": 0.001001,
+        "links_in": 2,
+        "links_out": 5,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Get_set_missing_private",
+        "score": 0.000982,
+        "links_in": 2,
+        "links_out": 9,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Cant_delete",
+        "score": 0.000942,
+        "links_in": 2,
+        "links_out": 6,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_incomplete_quantifier",
+        "score": 0.000926,
+        "links_in": 2,
+        "links_out": 4,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_invalid_identity_escape",
+        "score": 0.000926,
+        "links_in": 2,
+        "links_out": 5,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Undeclared_private_field_or_method",
+        "score": 0.000918,
+        "links_in": 2,
+        "links_out": 5,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Cant_be_converted_to_BigInt_because_it_isnt_an_integer",
+        "score": 0.000884,
+        "links_in": 2,
+        "links_out": 3,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Invalid_BigInt_syntax",
+        "score": 0.000884,
+        "links_in": 2,
+        "links_out": 3,
+        "crawled": true
+      }
+    ],
+    "authority_top": [
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0072.html",
+        "score": 0.044022,
+        "links_in": 2,
+        "links_out": 0,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0001.html",
+        "score": 0.043937,
+        "links_in": 1,
+        "links_out": 0,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0002.html",
+        "score": 0.043937,
+        "links_in": 1,
+        "links_out": 0,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0004.html",
+        "score": 0.043937,
+        "links_in": 1,
+        "links_out": 0,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0005.html",
+        "score": 0.043937,
+        "links_in": 1,
+        "links_out": 0,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0007.html",
+        "score": 0.043937,
+        "links_in": 1,
+        "links_out": 0,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0009.html",
+        "score": 0.043937,
+        "links_in": 1,
+        "links_out": 0,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0010.html",
+        "score": 0.043937,
+        "links_in": 1,
+        "links_out": 0,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0013.html",
+        "score": 0.043937,
+        "links_in": 1,
+        "links_out": 0,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0014.html",
+        "score": 0.043937,
+        "links_in": 1,
+        "links_out": 0,
+        "crawled": true
+      }
+    ],
+    "hub_top": [
+      {
+        "url": "https://doc.rust-lang.org/error_codes/error-index.html",
+        "score": 0.999998,
+        "links_in": 0,
+        "links_out": 518,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0320.html",
+        "score": 0.001938,
+        "links_in": 1,
+        "links_out": 2,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors",
+        "score": 0.0,
+        "links_in": 0,
+        "links_out": 133,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Cant_convert_x_to_BigInt",
+        "score": 0.0,
+        "links_in": 1,
+        "links_out": 12,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_raw_bracket",
+        "score": 0.0,
+        "links_in": 1,
+        "links_out": 7,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_invalid_decimal_escape",
+        "score": 0.0,
+        "links_in": 1,
+        "links_out": 7,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Bad_break",
+        "score": 0.0,
+        "links_in": 1,
+        "links_out": 9,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Bad_continue",
+        "score": 0.0,
+        "links_in": 1,
+        "links_out": 7,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Delete_in_strict_mode",
+        "score": 0.0,
+        "links_in": 1,
+        "links_out": 6,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Undeclared_private_field_or_method",
+        "score": 0.0,
+        "links_in": 2,
+        "links_out": 5,
+        "crawled": true
+      }
+    ]
+  },
+  "mdn_content_links": {
+    "nodes": 403,
+    "crawled_nodes": 131,
+    "edges": 703,
+    "edges_between_crawled_pages": 10,
+    "weak_component_sizes": [
+      393,
+      6,
+      4
+    ],
+    "dangling_crawled": 0,
+    "dangling_unfetched": 272,
+    "in_degree_histogram": {
+      "0": 122,
+      "1": 167,
+      "2": 54,
+      "3": 16,
+      "4": 10,
+      "5": 14,
+      "6": 5,
+      "7": 4,
+      "8": 1,
+      "9": 3,
+      "11": 2,
+      "12": 1,
+      "16": 1,
+      "18": 1,
+      "37": 1,
+      "72": 1
+    },
+    "out_degree_histogram": {
+      "0": 272,
+      "1": 1,
+      "2": 5,
+      "3": 19,
+      "4": 36,
+      "5": 20,
+      "6": 19,
+      "7": 15,
+      "8": 5,
+      "9": 4,
+      "10": 1,
+      "11": 1,
+      "12": 1,
+      "13": 1,
+      "16": 2,
+      "18": 1
+    },
+    "pagerank_top": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError",
+        "score": 0.03096,
+        "links_in": 72,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError",
+        "score": 0.012936,
+        "links_in": 37,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions",
+        "score": 0.008775,
+        "links_in": 18,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RangeError",
+        "score": 0.00726,
+        "links_in": 12,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode",
+        "score": 0.006548,
+        "links_in": 16,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar",
+        "score": 0.006146,
+        "links_in": 11,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes",
+        "score": 0.006059,
+        "links_in": 11,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements",
+        "score": 0.005152,
+        "links_in": 8,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+        "score": 0.004812,
+        "links_in": 9,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode",
+        "score": 0.004776,
+        "links_in": 9,
+        "links_out": 0,
+        "crawled": false
+      }
+    ],
+    "pagerank_top_crawled": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Label_not_found",
+        "score": 0.002359,
+        "links_in": 2,
+        "links_out": 4,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Redeclared_parameter",
+        "score": 0.002352,
+        "links_in": 1,
+        "links_out": 5,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Get_set_missing_private",
+        "score": 0.002307,
+        "links_in": 1,
+        "links_out": 9,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Cant_delete",
+        "score": 0.002215,
+        "links_in": 1,
+        "links_out": 6,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_incomplete_quantifier",
+        "score": 0.002176,
+        "links_in": 1,
+        "links_out": 4,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_invalid_identity_escape",
+        "score": 0.002176,
+        "links_in": 1,
+        "links_out": 5,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Undeclared_private_field_or_method",
+        "score": 0.002158,
+        "links_in": 1,
+        "links_out": 5,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Cant_be_converted_to_BigInt_because_it_isnt_an_integer",
+        "score": 0.002078,
+        "links_in": 1,
+        "links_out": 3,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Invalid_BigInt_syntax",
+        "score": 0.002078,
+        "links_in": 1,
+        "links_out": 3,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Already_executing_generator",
+        "score": 0.00194,
+        "links_in": 0,
+        "links_out": 10,
+        "crawled": true
+      }
+    ],
+    "authority_top": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError",
+        "score": 0.872609,
+        "links_in": 72,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions",
+        "score": 0.261239,
+        "links_in": 18,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode",
+        "score": 0.139767,
+        "links_in": 16,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode",
+        "score": 0.134245,
+        "links_in": 9,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar",
+        "score": 0.127835,
+        "links_in": 11,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class",
+        "score": 0.086254,
+        "links_in": 6,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape",
+        "score": 0.075538,
+        "links_in": 5,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Quantifier",
+        "score": 0.074703,
+        "links_in": 5,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes",
+        "score": 0.068958,
+        "links_in": 11,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions",
+        "score": 0.066649,
+        "links_in": 7,
+        "links_out": 0,
+        "crawled": false
+      }
+    ],
+    "hub_top": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_raw_bracket",
+        "score": 0.159345,
+        "links_in": 0,
+        "links_out": 7,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_invalid_decimal_escape",
+        "score": 0.150543,
+        "links_in": 0,
+        "links_out": 7,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_nothing_to_repeat",
+        "score": 0.150208,
+        "links_in": 0,
+        "links_out": 7,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_character_class_escape_in_class_range",
+        "score": 0.150008,
+        "links_in": 0,
+        "links_out": 6,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_invalid_group",
+        "score": 0.14396,
+        "links_in": 0,
+        "links_out": 9,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_invalid_named_capture_reference",
+        "score": 0.143603,
+        "links_in": 0,
+        "links_out": 5,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_invalid_capture_group_name",
+        "score": 0.142931,
+        "links_in": 0,
+        "links_out": 5,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_invalid_identity_escape",
+        "score": 0.142299,
+        "links_in": 1,
+        "links_out": 5,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_invalid_unicode_escape",
+        "score": 0.140738,
+        "links_in": 0,
+        "links_out": 4,
+        "crawled": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Regex_invalid_property_name",
+        "score": 0.135749,
+        "links_in": 0,
+        "links_out": 4,
+        "crawled": true
+      }
+    ]
+  },
+  "rust_content_links": {
+    "nodes": 196,
+    "crawled_nodes": 106,
+    "edges": 136,
+    "edges_between_crawled_pages": 1,
+    "weak_component_sizes": [
+      10,
+      9,
+      6,
+      6,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dangling_crawled": 1,
+    "dangling_unfetched": 90,
+    "in_degree_histogram": {
+      "0": 105,
+      "1": 66,
+      "2": 19,
+      "4": 2,
+      "5": 2,
+      "7": 2
+    },
+    "out_degree_histogram": {
+      "0": 91,
+      "1": 78,
+      "2": 24,
+      "3": 2,
+      "4": 1
+    },
+    "pagerank_top": [
+      {
+        "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+        "score": 0.018405,
+        "links_in": 5,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/cargo/index.html",
+        "score": 0.015425,
+        "links_in": 5,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/reference/attributes/codegen.html",
+        "score": 0.015425,
+        "links_in": 4,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/reference/expressions/operator-expr.html",
+        "score": 0.015425,
+        "links_in": 4,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/book/appendix-07-nightly-rust.html",
+        "score": 0.013935,
+        "links_in": 7,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://rustc-dev-guide.rust-lang.org/stability.html",
+        "score": 0.013935,
+        "links_in": 7,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/book/appendix-03-derivable-traits.html",
+        "score": 0.009465,
+        "links_in": 2,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html",
+        "score": 0.009465,
+        "links_in": 2,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/reference/conditional-compilation.html",
+        "score": 0.009465,
+        "links_in": 2,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/reference/items/use-declarations.html",
+        "score": 0.009465,
+        "links_in": 2,
+        "links_out": 0,
+        "crawled": false
+      }
+    ],
+    "pagerank_top_crawled": [
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0072.html",
+        "score": 0.004996,
+        "links_in": 1,
+        "links_out": 0,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0033.html",
+        "score": 0.003506,
+        "links_in": 0,
+        "links_out": 1,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0070.html",
+        "score": 0.003506,
+        "links_in": 0,
+        "links_out": 1,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0080.html",
+        "score": 0.003506,
+        "links_in": 0,
+        "links_out": 2,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0106.html",
+        "score": 0.003506,
+        "links_in": 0,
+        "links_out": 1,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0117.html",
+        "score": 0.003506,
+        "links_in": 0,
+        "links_out": 1,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0133.html",
+        "score": 0.003506,
+        "links_in": 0,
+        "links_out": 1,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0152.html",
+        "score": 0.003506,
+        "links_in": 0,
+        "links_out": 1,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0154.html",
+        "score": 0.003506,
+        "links_in": 0,
+        "links_out": 1,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0178.html",
+        "score": 0.003506,
+        "links_in": 0,
+        "links_out": 1,
+        "crawled": true
+      }
+    ],
+    "authority_top": [
+      {
+        "url": "https://doc.rust-lang.org/book/appendix-07-nightly-rust.html",
+        "score": 0.707107,
+        "links_in": 7,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://rustc-dev-guide.rust-lang.org/stability.html",
+        "score": 0.707107,
+        "links_in": 7,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/cargo/index.html",
+        "score": 0.0,
+        "links_in": 5,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/reference/linkage.html",
+        "score": 0.0,
+        "links_in": 2,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://rust-lang.github.io/rustup",
+        "score": 0.0,
+        "links_in": 1,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+        "score": 0.0,
+        "links_in": 5,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/reference/procedural-macros.html",
+        "score": 0.0,
+        "links_in": 1,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/reference/attributes/codegen.html",
+        "score": 0.0,
+        "links_in": 4,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/reference/expressions/operator-expr.html",
+        "score": 0.0,
+        "links_in": 4,
+        "links_out": 0,
+        "crawled": false
+      },
+      {
+        "url": "https://doc.rust-lang.org/book/ch10-02-traits.html",
+        "score": 0.0,
+        "links_in": 2,
+        "links_out": 0,
+        "crawled": false
+      }
+    ],
+    "hub_top": [
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0542.html",
+        "score": 0.377964,
+        "links_in": 0,
+        "links_out": 2,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0543.html",
+        "score": 0.377964,
+        "links_in": 0,
+        "links_out": 2,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0544.html",
+        "score": 0.377964,
+        "links_in": 0,
+        "links_out": 2,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0545.html",
+        "score": 0.377964,
+        "links_in": 0,
+        "links_out": 2,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0546.html",
+        "score": 0.377964,
+        "links_in": 0,
+        "links_out": 2,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0547.html",
+        "score": 0.377964,
+        "links_in": 0,
+        "links_out": 2,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0549.html",
+        "score": 0.377964,
+        "links_in": 0,
+        "links_out": 2,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0462.html",
+        "score": 0.0,
+        "links_in": 0,
+        "links_out": 2,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0514.html",
+        "score": 0.0,
+        "links_in": 0,
+        "links_out": 2,
+        "crawled": true
+      },
+      {
+        "url": "https://doc.rust-lang.org/error_codes/E0460.html",
+        "score": 0.0,
+        "links_in": 0,
+        "links_out": 1,
+        "crawled": true
+      }
+    ]
+  }
+}

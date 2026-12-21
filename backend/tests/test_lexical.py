@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import math
 import tempfile
 import unittest
 from pathlib import Path
 
 from app.indexing.inverted import InvertedIndex, build_index
 from app.indexing.tokenizer import tokenize
+from app.retrieval.query import parse_query
 from app.models.document import Document
 from app.retrieval.lexical import LexicalSearcher
 
@@ -38,6 +40,12 @@ class TokenizerTests(unittest.TestCase):
     def test_empty_input(self):
         self.assertEqual(tokenize(""), [])
 
+    def test_dotted_names_are_also_split(self):
+        self.assertEqual(tokenize("users.find"), ["users.find", "users", "find"])
+        self.assertEqual(tokenize("users.find", split_identifiers=False), ["users.find"])
+        self.assertEqual(tokenize("3.14"), ["3.14"])
+        self.assertEqual(parse_query("users.find AND map").terms, ["users.find", "map"])
+
 
 class IndexAndRetrievalTests(unittest.TestCase):
     def setUp(self):
@@ -63,6 +71,41 @@ class IndexAndRetrievalTests(unittest.TestCase):
     def test_tfidf_and_bm25_rank_relevant(self):
         self.assertEqual(self.searcher.tfidf("Python TypeError")[0].doc_id, "so-101")
         self.assertEqual(self.searcher.bm25("Python TypeError")[0].doc_id, "so-101")
+
+    def test_tfidf_is_cosine_of_full_vectors(self):
+        """Compare with cosine computed over the whole vocabulary, not the postings."""
+        vocabulary = sorted(self.index.postings)
+        total = self.index.total_docs
+
+        def vector(tokens):
+            out = []
+            for term in vocabulary:
+                tf, df = tokens.count(term), len(self.index.postings[term])
+                idf = math.log(1 + (total - df + 0.5) / (df + 0.5))
+                out.append((1 + math.log(tf)) * idf if tf else 0.0)
+            return out
+
+        query = "python python typeerror file"
+        q = vector(query.split())
+        expected = {}
+        for document in self.docs:
+            d = vector([t.casefold() for t in tokenize(document.searchable_text(), remove_stopwords=True)])
+            expected[document.doc_id] = (sum(a * b for a, b in zip(q, d))
+                                         / math.hypot(*q) / math.hypot(*d))
+        actual = {hit.doc_id: hit.score for hit in self.searcher.tfidf(query)}
+        self.assertEqual(set(actual), {doc_id for doc_id, score in expected.items() if score})
+        for doc_id, score in actual.items():
+            self.assertAlmostEqual(score, expected[doc_id], places=10)
+            self.assertLessEqual(score, 1.0 + 1e-9)
+
+    def test_tfidf_cosine_does_not_reward_length(self):
+        padding = " ".join(f"unrelated{n}" for n in range(200))
+        docs = [doc("so-1", "Short page", "Segfault happens here today", "Check the pointer first."),
+                doc("so-2", "Long page", "Segfault happens here today " + padding, "Check the pointer first."),
+                doc("so-3", "Other page", "Nothing to do with it at all", "Read the manual again.")]
+        hits = LexicalSearcher(build_index(docs)).tfidf("segfault")
+        self.assertEqual([h.doc_id for h in hits], ["so-1", "so-2"])
+        self.assertGreater(hits[0].score, hits[1].score)
 
     def test_boolean_and_or_not(self):
         self.assertEqual({h.doc_id for h in self.searcher.boolean("Python AND TypeError")},

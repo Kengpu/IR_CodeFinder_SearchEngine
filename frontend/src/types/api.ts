@@ -88,6 +88,13 @@ export interface HealthResponse {
   version: string
 }
 
+export interface AnswerResponse {
+  query: string
+  answer: string | null
+  sources: Array<{ number: number; doc_id: string; title: string; source_url: string; cited: boolean }>
+  model: string | null
+}
+
 export interface EvaluationResponse {
   available: boolean
   metrics: Record<string, unknown>

@@ -1,4 +1,4 @@
-"""IR evaluation metrics (EVL-04): NDCG@K, MAP, and Recall@K."""
+"""IR evaluation metrics (EVL-04): NDCG@K, MAP, Precision@K, Recall@K and F1@K."""
 from __future__ import annotations
 
 import math
@@ -44,6 +44,37 @@ def recall_at_k(ranked_doc_ids: Sequence[str], qrels: Mapping[str, float], k: in
     return len(set(ranked_doc_ids[:k]) & relevant) / len(relevant)
 
 
+def precision_at_k(ranked_doc_ids: Sequence[str], qrels: Mapping[str, float], k: int = 10) -> float:
+    """Share of the k result places filled by a relevant document."""
+    if k <= 0:
+        raise ValueError("k must be positive")
+    relevant = {doc_id for doc_id, rel in qrels.items() if rel > 0}
+    return len(set(ranked_doc_ids[:k]) & relevant) / k
+
+
+def f1_at_k(ranked_doc_ids: Sequence[str], qrels: Mapping[str, float], k: int = 10) -> float:
+    """Harmonic mean of Precision@K and Recall@K."""
+    precision = precision_at_k(ranked_doc_ids, qrels, k)
+    recall = recall_at_k(ranked_doc_ids, qrels, k)
+    return 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+
+
+def reciprocal_rank(ranked_doc_ids: Sequence[str], relevant: set[str]) -> float:
+    """1 for a relevant document in first place, 1/2 for second, 0 if there is none."""
+    return next((1 / rank for rank, doc_id in enumerate(ranked_doc_ids, start=1)
+                 if doc_id in relevant), 0.0)
+
+
+def evaluate_first_answer(results: Mapping[str, Sequence[str]],
+                          relevant: Mapping[str, set[str]]) -> dict[str, float]:
+    """For questions with one right page: how often, and how high, it is found."""
+    if not relevant:
+        return {}
+    ranks = [reciprocal_rank(results.get(qid, [])[:10], pages) for qid, pages in relevant.items()]
+    found = {f"found@{k}": sum(rank >= 1 / k for rank in ranks) / len(ranks) for k in (1, 3, 10)}
+    return found | {"mrr@10": sum(ranks) / len(ranks)}
+
+
 def evaluate_query_set(results: Mapping[str, Sequence[str]],
                        qrels: Mapping[str, Mapping[str, float]],
                        k_values: Sequence[int] = (5, 10)) -> dict[str, float]:
@@ -52,13 +83,14 @@ def evaluate_query_set(results: Mapping[str, Sequence[str]],
                  if any(rel > 0 for rel in judgments.values())]
     if not query_ids:
         return {metric: 0.0 for k in k_values
-                for metric in (f"ndcg@{k}", f"recall@{k}")} | {"map": 0.0}
+                for metric in (f"ndcg@{k}", f"precision@{k}", f"recall@{k}", f"f1@{k}")} | {"map": 0.0}
     output: dict[str, float] = {}
     for k in k_values:
         output[f"ndcg@{k}"] = sum(ndcg_at_k(results.get(qid, []), qrels[qid], k)
                                   for qid in query_ids) / len(query_ids)
-        output[f"recall@{k}"] = sum(recall_at_k(results.get(qid, []), qrels[qid], k)
-                                    for qid in query_ids) / len(query_ids)
+        for name, metric in (("precision", precision_at_k), ("recall", recall_at_k), ("f1", f1_at_k)):
+            output[f"{name}@{k}"] = sum(metric(results.get(qid, []), qrels[qid], k)
+                                        for qid in query_ids) / len(query_ids)
     output["map"] = sum(average_precision(results.get(qid, []), qrels[qid])
                         for qid in query_ids) / len(query_ids)
     output["judged_queries"] = float(len(query_ids))

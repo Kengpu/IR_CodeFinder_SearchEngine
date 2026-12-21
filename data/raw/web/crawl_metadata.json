@@ -1,0 +1,57 @@
+{
+  "crawled_at": "2026-12-21T05:13:55+00:00",
+  "user_agent": "CodeFinderBot/1.0 (educational IR course project; polite focused crawler)",
+  "base_delay_seconds": 1.5,
+  "robots_status": {
+    "developer.mozilla.org": 200,
+    "doc.rust-lang.org": 200
+  },
+  "limits": {
+    "max_pages": {
+      "mdn": 200,
+      "rust": 600
+    },
+    "max_depth": {
+      "mdn": 2,
+      "rust": 2
+    },
+    "offline": true
+  },
+  "sites": {
+    "mdn": {
+      "seed": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors",
+      "license": "CC BY-SA 2.5 (Mozilla Contributors, MDN Web Docs)",
+      "stats": {
+        "saved_pages": 132,
+        "queued": 131,
+        "already_seen_links": 10,
+        "attempts": 132,
+        "frontier_remaining": 0
+      },
+      "edges": 836,
+      "skipped": {
+        "out of scope": 274
+      }
+    },
+    "rust": {
+      "seed": "https://doc.rust-lang.org/error_codes/error-index.html",
+      "license": "MIT OR Apache-2.0 (The Rust Project Developers)",
+      "stats": {
+        "saved_pages": 519,
+        "queued": 518,
+        "already_seen_links": 1,
+        "attempts": 519,
+        "frontier_remaining": 0
+      },
+      "edges": 654,
+      "skipped": {
+        "out of scope": 90
+      }
+    }
+  },
+  "fetch_stats": {
+    "cache_hits": 10,
+    "network_requests": 643,
+    "http_200": 641
+  }
+}

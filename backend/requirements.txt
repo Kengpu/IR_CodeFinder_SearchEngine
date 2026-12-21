@@ -8,6 +8,7 @@ pydantic>=2.9.0
 
 # --- HTTP client (crawler) ---
 requests>=2.32.0
+beautifulsoup4>=4.12.0
 
 # --- IR / NLP ---
 numpy>=1.26.0

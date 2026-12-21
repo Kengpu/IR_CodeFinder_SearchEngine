@@ -15,6 +15,7 @@ from typing import Any
 
 from .. import config
 from ..indexing.inverted import InvertedIndex
+from ..indexing.postings import complement, intersect, union
 from ..indexing.tokenizer import canonical_token, tokenize
 from ..utils.text import highlight_text, make_snippet
 from .query import parse_query, query_terms_for_highlight, to_postfix
@@ -167,27 +168,27 @@ class LexicalSearcher:
                 language: str | None = None, technology: str | None = None) -> list[SearchHit]:
         parsed = parse_query(query)
         postfix = to_postfix(parsed)
-        universe = set(self.index.documents)
-        stack: list[set[str]] = []
+        universe = sorted(self.index.documents)
+        stack: list[list[str]] = []
         try:
             for token in postfix:
                 if token.kind == "TERM":
-                    stack.append(self.index.docs_for_term(token.value))
+                    stack.append(self.index.postings_list(token.value))
                 elif token.kind == "NOT":
                     if not stack:
                         return []
-                    stack.append(universe - stack.pop())
+                    stack.append(complement(stack.pop(), universe))
                 elif token.kind in {"AND", "OR"}:
                     if len(stack) < 2:
                         return []
                     right, left = stack.pop(), stack.pop()
-                    stack.append(left & right if token.kind == "AND" else left | right)
-            result_ids = stack[-1] if len(stack) == 1 else set()
+                    stack.append(intersect(left, right) if token.kind == "AND" else union(left, right))
+            result_ids = stack[-1] if len(stack) == 1 else []
         except (IndexError, KeyError):
             return []
         allowed = self._allowed(language, technology, None)
         if allowed is not None:
-            result_ids &= allowed
+            result_ids = intersect(result_ids, sorted(allowed))
         terms = parsed.terms
         hits = []
         for doc_id in result_ids:

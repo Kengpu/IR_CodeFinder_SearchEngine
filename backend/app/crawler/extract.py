@@ -17,6 +17,7 @@ import hashlib
 import json
 import re
 import time
+from collections import Counter
 from pathlib import Path
 
 from .. import config
@@ -230,8 +231,12 @@ def deduplicate(docs: list[Document], near_dup_threshold: float = 0.85) -> tuple
 # ----------------------------------------------------------------------
 # Pipeline: raw -> corpus
 # ----------------------------------------------------------------------
-def build_corpus(raw_path: Path | None = None, out_path: Path | None = None) -> dict:
-    """Full extraction pipeline. Returns dataset statistics (IDX-07)."""
+def build_corpus(raw_path: Path | None = None, out_path: Path | None = None,
+                 *, include_web: bool = False) -> dict:
+    """Full extraction pipeline. Returns dataset statistics (IDX-07).
+
+    ``include_web`` also merges the crawled pages (see ``web_extract``).
+    """
     raw_path = raw_path or (config.RAW_DIR / "stackexchange_raw.jsonl")
     out_path = out_path or config.CORPUS_PATH
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -277,6 +282,11 @@ def build_corpus(raw_path: Path | None = None, out_path: Path | None = None) -> 
         else:
             candidates.append(doc)
 
+    if include_web:
+        from .web_extract import WEB_CORPUS_PATH
+        with open(WEB_CORPUS_PATH, encoding="utf-8") as f:
+            candidates.extend(Document.model_validate_json(line) for line in f if line.strip())
+
     valid, errors = validate_documents(candidates)
     kept, dedup_stats = deduplicate(valid)
 
@@ -316,8 +326,8 @@ def dataset_stats(docs: list[Document], dropped: int, errors: list[dict],
         "technologies": dict(sorted(tech_counts.items(), key=lambda kv: -kv[1])),
         "distinct_languages": len(lang_counts),
         "distinct_technologies": len(tech_counts),
-        "sources": {"stackoverflow.com": len(docs)},
-        "license": "CC BY-SA 4.0 (Stack Exchange content, attributed via source_url)",
+        "sources": dict(Counter(d.source_site for d in docs)),
+        "license": "Recorded per document in the license field, attributed via source_url",
     }
 
 

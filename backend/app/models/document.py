@@ -22,6 +22,7 @@ ALLOWED_SOURCE_DOMAINS = (
     "numpy.org",
     "pandas.pydata.org",
     "developer.mozilla.org",
+    "doc.rust-lang.org",
     "reactjs.org",
     "react.dev",
     "nodejs.org",
@@ -60,6 +61,7 @@ class Document(BaseModel):
     answer_author_url: Optional[str] = Field(None, max_length=500,
                                              description="Canonical solution author profile URL")
     created_date: Optional[str] = None
+    retrieved_at: Optional[str] = Field(None, description="When the page was downloaded (UTC, ISO 8601)")
     score: Optional[float] = Field(None, description="Source-site score (votes)")
     license: str = Field(default="CC BY-SA 4.0")
     answer_license: Optional[str] = Field(None, description="License of the selected source answer")

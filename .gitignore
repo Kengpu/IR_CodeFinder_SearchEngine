@@ -3,3 +3,11 @@ data/raw/web/html/
 
 # Private API keys
 .env
+
+# Generated dependencies and local Python/test artifacts
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/

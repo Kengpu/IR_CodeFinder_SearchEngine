@@ -102,6 +102,17 @@ PRF_ORIGINAL_WEIGHT = 0.7  # weight of original query vs expanded part in BM25
 # --------------------------------------------------------------------------
 EVAL_K_VALUES = [5, 10]
 
+# --------------------------------------------------------------------------
+# LLM / RAG configuration
+# --------------------------------------------------------------------------
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "ollama")
+LLM_MODEL = os.environ.get("LLM_MODEL", "qwen2.5-coder:7b")
+LLM_API_KEY = os.environ.get("LLM_API_KEY", "")
+LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "")
+LLM_TEMPERATURE = float(os.environ.get("LLM_TEMPERATURE", "0.2"))
+LLM_MAX_TOKENS = int(os.environ.get("LLM_MAX_TOKENS", "1024"))
+LLM_TIMEOUT_SECONDS = float(os.environ.get("LLM_TIMEOUT_SECONDS", "60.0"))
+
 
 def ensure_dirs() -> None:
     """Create all output directories (idempotent)."""

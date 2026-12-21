@@ -237,7 +237,7 @@ After starting the backend, the following URLs are available:
 The search page has a **Get an AI answer** button. It gives the best 5 documents to an LLM, which writes a short answer and cites them. Everything else works without it.
 
 1. Copy `.env.example` to `.env`.
-2. Fill in `LLM_MODEL` and `LLM_API_KEY` (Google Gemini), or use the Ollama lines for a local model.
+2. Paste a Google Gemini key after `LLM_API_KEY=`, or use the Ollama lines for a local model.
 3. Restart the backend.
 
 With Gemini, the question and the 5 documents are sent to Google. Do not commit `.env`.

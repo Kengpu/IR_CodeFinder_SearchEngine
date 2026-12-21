@@ -1,25 +1,68 @@
 import { useEffect, useState } from 'react'
-import { Activity, ArrowLeft, BarChart3, Database, RefreshCw } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { getEvaluation } from '../services/api'
 import type { EvaluationResponse } from '../types/api'
 
-interface MetricRow { name: string; ndcg: number; map: number; recall: number; latency: number }
+interface SavedRun {
+  metrics?: Record<string, Record<string, number>>
+  dataset_documents?: number
+  evaluation_query_count?: number
+  judgments?: string
+}
+
+const modeNames: Record<string, string> = {
+  tfidf: 'TF-IDF', bm25: 'BM25', semantic: 'Semantic', hybrid_rrf: 'Hybrid (RRF)',
+  hybrid_weighted: 'Hybrid (weighted)', hybrid_prf: 'Hybrid + PRF',
+}
+const columns: Array<{ key: string; label: string; digits: number; lowerIsBetter?: boolean }> = [
+  { key: 'ndcg@10', label: 'NDCG@10', digits: 3 },
+  { key: 'map', label: 'MAP', digits: 3 },
+  { key: 'recall@10', label: 'Recall@10', digits: 3 },
+  { key: 'latency_p95_ms', label: 'p95 time (ms)', digits: 0, lowerIsBetter: true },
+]
 
 export function EvaluationPage() {
   const [evaluation, setEvaluation] = useState<EvaluationResponse | null>(null)
-  const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  function load(signal?: AbortSignal) {
-    setLoading(true); setError('')
-    getEvaluation(signal).then(setEvaluation).catch((reason: unknown) => { if ((reason as Error).name !== 'AbortError') setError((reason as Error).message) }).finally(() => setLoading(false))
+  useEffect(() => {
+    const controller = new AbortController()
+    getEvaluation(controller.signal)
+      .then((result) => { if (!controller.signal.aborted) setEvaluation(result) })
+      .catch((reason: unknown) => { if (!controller.signal.aborted) setError((reason as Error).message) })
+    return () => controller.abort()
+  }, [])
+
+  const run = evaluation?.metrics as SavedRun | undefined
+  const rows = Object.entries(run?.metrics ?? {}).sort(([, a], [, b]) => (b['ndcg@10'] ?? 0) - (a['ndcg@10'] ?? 0))
+  const best = (column: typeof columns[number]) => {
+    const values = rows.map(([, row]) => row[column.key]).filter((value) => value !== undefined)
+    return column.lowerIsBetter ? Math.min(...values) : Math.max(...values)
   }
-  useEffect(() => { const controller = new AbortController(); load(controller.signal); return () => controller.abort() }, [])
-  const metrics = evaluation?.metrics as { metrics?: Record<string, Record<string, number>>; dataset_documents?: number; evaluation_query_count?: number; judgments?: string } | undefined
-  const rows: MetricRow[] = Object.entries(metrics?.metrics || {}).map(([name, values]) => ({ name, ndcg: values['ndcg@10'] ?? 0, map: values.map ?? 0, recall: values['recall@10'] ?? 0, latency: values.latency_p95_ms ?? 0 }))
-  const best = rows.reduce<MetricRow | null>((winner, row) => !winner || row.ndcg > winner.ndcg ? row : winner, null)
-  return <main className="evaluation-page"><Link className="back-link" to="/"><ArrowLeft size={16} /> Home</Link><div className="evaluation-heading"><div><span className="section-kicker">MEASURED EXPERIMENTS</span><h1>Search evaluation</h1><p>Metrics are loaded from the backend's saved evaluation run.</p></div><button className="refresh-button" onClick={() => load()} disabled={loading}><RefreshCw size={15} className={loading ? 'spin' : ''} /> Refresh</button></div>
-    {loading && <div className="state-card"><div className="spinner" /> Loading measured metrics…</div>}{error && <div className="state-card error-state"><strong>Evaluation unavailable</strong><p>{error}</p></div>}{!loading && !error && evaluation && !evaluation.available && <div className="state-card"><BarChart3 size={25} /><strong>No evaluation run found</strong><p>{evaluation.message || 'Run the evaluation script after building indexes and qrels.'}</p></div>}
-    {!loading && evaluation?.available && <><div className="eval-kpis"><div><Database size={16} /><strong>{metrics?.dataset_documents?.toLocaleString() ?? '—'}</strong><span>Corpus documents</span></div><div><Activity size={16} /><strong>{metrics?.evaluation_query_count ?? '—'}</strong><span>Evaluation queries</span></div><div><BarChart3 size={16} /><strong>{best?.name ?? '—'}</strong><span>Best NDCG@10</span></div></div><div className="evaluation-card"><div className="evaluation-card-heading"><div><h2>Retrieval modes</h2><p>Actual measurements from the saved experiment</p></div></div><div className="evaluation-table-wrap"><table><thead><tr><th>Mode</th><th>NDCG@10</th><th>MAP</th><th>Recall@10</th><th>p95 (ms)</th></tr></thead><tbody>{rows.map((row) => <tr key={row.name}><td><span className="mode-name">{row.name.replaceAll('_', ' ')}</span>{row === best && <span className="best-tag">top NDCG</span>}</td><td>{row.ndcg.toFixed(4)}</td><td>{row.map.toFixed(4)}</td><td>{row.recall.toFixed(4)}</td><td>{row.latency.toFixed(2)}</td></tr>)}</tbody></table></div>{metrics?.judgments && <p className="eval-disclaimer">Judgment set: {metrics.judgments}. See the evaluation report for methodology and limitations.</p>}</div></>}
-  </main>
+
+  return (
+    <main className="wrap page">
+      <h1>How the search methods compare</h1>
+      {!evaluation && !error && <p role="status">Loading…</p>}
+      {error && <div className="notice error"><strong>Evaluation unavailable</strong><p>{error}</p></div>}
+      {evaluation && !evaluation.available && <div className="notice"><strong>No evaluation run found.</strong><p>{evaluation.message || 'Run the evaluation script first.'}</p></div>}
+      {evaluation?.available && <>
+        <p>Each method ran the same {run?.evaluation_query_count ?? '–'} test queries over {run?.dataset_documents?.toLocaleString() ?? '–'} documents. The best value in each column is in bold.</p>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Method</th>{columns.map((column) => <th scope="col" key={column.key}>{column.label}</th>)}</tr></thead>
+            <tbody>{rows.map(([name, row]) => (
+              <tr key={name}>
+                <th scope="row">{modeNames[name] ?? name}</th>
+                {columns.map((column) => {
+                  const value = row[column.key]
+                  const text = value === undefined ? '–' : value.toFixed(column.digits)
+                  return <td key={column.key}>{value === best(column) ? <strong>{text}</strong> : text}</td>
+                })}
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+        {run?.judgments && <p className="attribution">Relevance labels: {run.judgments}. Use the scores to compare methods, not as proof of real-world quality.</p>}
+      </>}
+    </main>
+  )
 }

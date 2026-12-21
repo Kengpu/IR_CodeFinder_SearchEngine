@@ -1,26 +1,84 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, Check, Copy, ExternalLink, Sparkles } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { Language } from '../components/Language'
+import { RichText } from '../components/RichText'
 import { getDocument } from '../services/api'
 import type { DocumentDetail } from '../types/api'
 
+function Author({ name, url }: { name: string; url: string | null }) {
+  return url ? <a href={url} target="_blank" rel="noreferrer">{name}</a> : <>{name}</>
+}
+
 export function DocumentPage() {
   const { id = '' } = useParams()
+  const from = (useLocation().state as { from?: string } | null)?.from
   const [document, setDocument] = useState<DocumentDetail | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
+
   useEffect(() => {
     const controller = new AbortController()
-    setLoading(true)
-    getDocument(id, controller.signal).then(setDocument).catch((reason: unknown) => { if ((reason as Error).name !== 'AbortError') setError((reason as Error).message) }).finally(() => setLoading(false))
+    setLoading(true); setError(''); setCopied(false)
+    window.scrollTo?.(0, 0)
+    getDocument(id, controller.signal)
+      .then((result) => { if (!controller.signal.aborted) setDocument(result) })
+      .catch((reason: unknown) => { if (!controller.signal.aborted) setError((reason as Error).message) })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
   }, [id])
-  async function copyCode() { if (!document?.code_example) return; await navigator.clipboard.writeText(document.code_example); setCopied(true); window.setTimeout(() => setCopied(false), 1800) }
-  if (loading) return <main className="detail-page"><div className="state-card"><div className="spinner" /> Loading document…</div></main>
-  if (error || !document) return <main className="detail-page"><div className="state-card error-state"><strong>Document unavailable</strong><p>{error || 'This document could not be found.'}</p><Link to="/">Return home</Link></div></main>
-  return <main className="detail-page">
-    <Link className="back-link" to="/search"><ArrowLeft size={16} /> Back to results</Link>
-    <div className="detail-grid"><article className="detail-main"><div className="detail-meta"><span className="result-language">{document.language || 'general'}</span>{document.technologies.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div><h1>{document.title}</h1>{document.error_message && <div className="detail-error"><span>ERROR SIGNATURE</span><code>{document.error_message}</code></div>}<section><span className="section-kicker">THE PROBLEM</span><p className="detail-copy">{document.description}</p></section><section><span className="section-kicker">SOLUTION</span><p className="detail-copy">{document.solution}</p></section>{document.code_example && <section className="code-section"><div className="code-heading"><span className="section-kicker">CODE EXAMPLE</span><button onClick={copyCode}>{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? 'Copied' : 'Copy code'}</button></div><pre><code>{document.code_example}</code></pre></section>}<a className="source-button" href={document.source_url} target="_blank" rel="noreferrer">View original on {document.source_site} <ExternalLink size={15} /></a><div className="attribution-note"><span>Question license · {document.license}</span>{document.answer_license && <span>Answer license · {document.answer_license}</span>}<div>{document.source_author && <span>Question by {document.source_author_url ? <a href={document.source_author_url} target="_blank" rel="noreferrer">{document.source_author}</a> : document.source_author}</span>}{document.answer_author && <span>Solution by {document.answer_author_url ? <a href={document.answer_author_url} target="_blank" rel="noreferrer">{document.answer_author}</a> : document.answer_author}</span>}</div><small>Content is reproduced under the source license. Please follow the original attribution and share-alike terms.</small></div></article><aside className="detail-aside"><div className="explanation-card"><div className="aside-title"><Sparkles size={15} /> Why this result?</div><p>{document.ranking_explanation.reason || 'This document was retrieved from the indexed corpus.'}</p><div className="detail-score"><span>Final ranking score</span><strong>{document.score.toFixed(4)}</strong></div>{Object.entries(document.ranking_explanation).filter(([key, value]) => key.endsWith('_score') && typeof value === 'number').map(([key, value]) => <div className="metric-row" key={key}><span>{key.replaceAll('_', ' ')}</span><span>{Number(value).toFixed(4)}</span></div>)}</div>{document.related_errors.length > 0 && <div className="related-card"><div className="aside-title">Related errors</div>{document.related_errors.slice(0, 4).map((related) => <Link key={related.doc_id} to={`/documents/${related.doc_id}`}><span>{related.title}</span><small>{related.score.toFixed(3)}</small></Link>)}</div>}</aside></div>
-  </main>
+
+  async function copyCode() {
+    if (!document?.code_example) return
+    await navigator.clipboard.writeText(document.code_example)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1800)
+  }
+
+  const back = <Link className="back" to={from ? `/search${from}` : '/'}>{from ? 'Back to results' : 'New search'}</Link>
+  if (loading) return <main className="wrap page"><p role="status">Loading…</p></main>
+  if (error || !document) return <main className="wrap page">{back}<div className="notice error"><strong>Question unavailable</strong><p>{error || 'This question could not be found.'}</p></div></main>
+
+  const labels = document.technologies.filter((name) => name !== document.language)
+  const showError = document.error_message && !document.title.toLowerCase().includes(document.error_message.toLowerCase())
+  return (
+    <main className="wrap page">
+      {back}
+      <div className="document">
+        <article>
+          <h1>{document.title.replaceAll('`', '')}</h1>
+          <p className="byline">
+            {document.language && <Language name={document.language} />}
+            {labels.length > 0 && <span>{labels.join(', ')}</span>}
+            <a href={document.source_url} target="_blank" rel="noreferrer">Original on {document.source_site}</a>
+          </p>
+          {showError && <code className="console">{document.error_message}</code>}
+          <section>
+            <h2>Question</h2>
+            <RichText text={document.description} code={document.code_example} />
+          </section>
+          <section className="answer">
+            <div className="heading-row">
+              <h2>Answer</h2>
+              {document.code_example && <button type="button" className="text-button" onClick={copyCode}>{copied ? 'Copied' : 'Copy code'}</button>}
+            </div>
+            <RichText text={document.solution} code={document.code_example} />
+          </section>
+          <p className="attribution">
+            {document.source_author && <>Question by <Author name={document.source_author} url={document.source_author_url} /> ({document.license}). </>}
+            {document.answer_author && <>Answer by <Author name={document.answer_author} url={document.answer_author_url} /> ({document.answer_license ?? document.license}). </>}
+            Reuse must keep this attribution and the same licence.
+          </p>
+        </article>
+        {document.related_errors.length > 0 && (
+          <aside>
+            <h2>Related questions</h2>
+            <ul>{document.related_errors.slice(0, 5).map((related) => (
+              <li key={related.doc_id}><Link to={`/documents/${encodeURIComponent(related.doc_id)}`} state={{ from }}>{related.title.replaceAll('`', '')}</Link></li>
+            ))}</ul>
+          </aside>
+        )}
+      </div>
+    </main>
+  )
 }

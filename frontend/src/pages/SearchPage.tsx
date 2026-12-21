@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { AiAnswer } from '../components/AiAnswer'
 import { Highlight } from '../components/Highlight'
 import { Language, languageColour } from '../components/Language'
 import { getLanguages, getTechnologies, search } from '../services/api'
@@ -174,9 +175,12 @@ export function SearchPage() {
       )}
       {!error && query && total > 0 && (
         <div className={loading ? 'result-layout stale' : 'result-layout'}>
-        <ol className="results">
-          {response?.results.map((document) => <Result key={document.doc_id} document={document} query={response.query} />)}
-        </ol>
+        <div>
+          <AiAnswer key={`${query}|${language}|${technology}`} query={query} language={language} technology={technology} />
+          <ol className="results">
+            {response?.results.map((document) => <Result key={document.doc_id} document={document} query={response.query} />)}
+          </ol>
+        </div>
         <Breakdown results={response?.results ?? []} onPick={update} />
         </div>
       )}

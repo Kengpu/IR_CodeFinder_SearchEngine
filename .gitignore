@@ -1,2 +1,5 @@
 # Page cache of the web crawler (39 MB). Recreate: python -m app.crawler.web_crawler
 data/raw/web/html/
+
+# Private API keys
+.env

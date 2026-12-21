@@ -232,6 +232,16 @@ After starting the backend, the following URLs are available:
 | Swagger Documentation | http://127.0.0.1:8000/docs |
 | Health Check | http://127.0.0.1:8000/health |
 
+### Optional: AI Answers (RAG)
+
+The search page has a **Get an AI answer** button. It gives the best 5 documents to an LLM, which writes a short answer and cites them. Everything else works without it.
+
+1. Copy `.env.example` to `.env`.
+2. Fill in `LLM_MODEL` and `LLM_API_KEY` (Google Gemini), or use the Ollama lines for a local model.
+3. Restart the backend.
+
+With Gemini, the question and the 5 documents are sent to Google. Do not commit `.env`.
+
 ## 7. Start the Frontend
 
 Open a second terminal in the project root.

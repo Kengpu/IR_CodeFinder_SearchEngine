@@ -109,3 +109,18 @@ FastAPI validation and application errors use the standard shape:
 ## CORS
 
 Development browser origins are limited to Vite on `localhost`/`127.0.0.1` ports 5173 and 4173. No credentials are enabled.
+
+## `GET /answer`
+
+Parameters: `q` (required), `language`, `technology`. Returns an LLM answer written from the retrieved documents.
+
+```json
+{
+  "query": "foo is not defined",
+  "answer": "The name was never declared [1].",
+  "sources": [{"number": 1, "doc_id": "mdn-not_defined", "title": "...", "source_url": "...", "cited": true}],
+  "model": "model-name"
+}
+```
+
+`answer` is `null` when the documents do not cover the question. Errors: `503` no LLM is set up, `502` the LLM failed or its limit was reached, `504` it took too long.

@@ -62,3 +62,16 @@ The graph module connects documents sharing source tags, technology, language, o
 ## Evaluation interpretation
 
 The evaluation runner records NDCG@5/10, MAP, Recall@5/10 and query latency (mean/p95), compares lexical/semantic/hybrid modes, and measures PRF ablation. Current judgments are deterministic corpus-derived seed qrels: the exact anchor, a shared *distinctive* error term (one appearing in at most 2% of the corpus), and shared language/technology evidence. The distinctiveness threshold matters — without it, documents were judged relevant for sharing the generic token `error`. Judgments are explicitly **not expert human judgments**, and queries are anchored to corpus documents, so there is selection bias. See [evaluation.md](evaluation.md) before interpreting the metrics.
+
+## RAG answers
+
+`GET /answer` (`backend/app/services/rag.py`) runs in four steps:
+
+1. Retrieve 5 documents with `hybrid_weighted`, the best measured mode.
+2. Format them as numbered sources within a size limit (`context_formatter.py`).
+3. Ask the LLM (`llm.py`) to answer only from those sources, to cite them as `[1]`, and to reply `NO_ANSWER` if they do not cover the question.
+4. Remove citations to sources that do not exist, and return the answer with its sources.
+
+**Where it helps:** the user gets one short explanation instead of reading several pages, and can check it through the links.
+
+**Where it does not help:** it can only be as good as the retrieved documents. A citation shows which source the model named, not that the claim is correct. It is also slower than search and depends on an outside service or a local model. Answer quality has not been evaluated.

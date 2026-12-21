@@ -8,11 +8,16 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 # --------------------------------------------------------------------------
 # Paths
 # --------------------------------------------------------------------------
 # Project root = parent of the backend/ directory (this file lives in backend/app)
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+
+# Private settings such as LLM_API_KEY. The file is not in Git; see .env.example.
+load_dotenv(PROJECT_ROOT / ".env")
 
 DATA_DIR = PROJECT_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
@@ -114,6 +119,9 @@ LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "")
 LLM_TEMPERATURE = float(os.environ.get("LLM_TEMPERATURE", "0.2"))
 LLM_MAX_TOKENS = int(os.environ.get("LLM_MAX_TOKENS", "1024"))
 LLM_TIMEOUT_SECONDS = float(os.environ.get("LLM_TIMEOUT_SECONDS", "60.0"))
+
+RAG_TOP_K = 5                          # documents given to the LLM
+RAG_SEARCH_MODE = "hybrid_weighted"    # best measured retrieval mode
 
 
 def ensure_dirs() -> None:

@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 
 from app.evaluation.graph import build_document_graph, hits, pagerank
-from app.evaluation.metrics import (average_precision, evaluate_query_set,
+from app.evaluation.metrics import (average_precision, evaluate_first_answer, evaluate_query_set,
                                      f1_at_k, ndcg_at_k, precision_at_k, recall_at_k)
 from app.evaluation.dataset import (create_qrels, create_evaluation_queries,
                                      distinctive_error_terms, usable_error_text)
@@ -17,6 +17,14 @@ def make_doc(doc_id: str, title: str, error: str, language: str = "python") -> D
                     tags=[language, "error"], language=language, technologies=["django"],
                     source_url=f"https://stackoverflow.com/questions/{doc_id.split('-')[-1]}",
                     source_site="stackoverflow")
+
+
+class FirstAnswerTests(unittest.TestCase):
+    def test_counts_how_high_the_right_page_is(self):
+        results = {"a": ["x", "y"], "b": ["n", "n2", "y"], "c": ["n"], "d": ["n"] * 10 + ["y"]}
+        report = evaluate_first_answer(results, {"a": {"x"}, "b": {"y"}, "c": {"y"}, "d": {"y"}})
+        self.assertEqual((report["found@1"], report["found@3"], report["found@10"]), (0.25, 0.5, 0.5))
+        self.assertAlmostEqual(report["mrr@10"], (1 + 1 / 3) / 4)
 
 
 class ErrorTextFilterTests(unittest.TestCase):

@@ -7,13 +7,15 @@ interface SavedRun {
   dataset_documents?: number
   evaluation_query_count?: number
   judgments?: string
+  web_queries?: { query_count: number; judgments: string; metrics: Record<string, Record<string, number>> }
 }
 
 const modeNames: Record<string, string> = {
   tfidf: 'TF-IDF', bm25: 'BM25', semantic: 'Semantic', hybrid_rrf: 'Hybrid (RRF)',
   hybrid_weighted: 'Hybrid (weighted)', hybrid_prf: 'Hybrid + PRF',
 }
-const columns: Array<{ key: string; label: string; digits: number; lowerIsBetter?: boolean }> = [
+interface Column { key: string; label: string; digits: number; lowerIsBetter?: boolean }
+const columns: Column[] = [
   { key: 'ndcg@10', label: 'NDCG@10', digits: 3 },
   { key: 'map', label: 'MAP', digits: 3 },
   { key: 'precision@10', label: 'Precision@10', digits: 3 },
@@ -21,6 +23,38 @@ const columns: Array<{ key: string; label: string; digits: number; lowerIsBetter
   { key: 'f1@10', label: 'F1@10', digits: 3 },
   { key: 'latency_p95_ms', label: 'p95 time (ms)', digits: 0, lowerIsBetter: true },
 ]
+
+const webColumns: Column[] = [
+  { key: 'found@1', label: 'Right page first', digits: 3 },
+  { key: 'found@3', label: 'In the top 3', digits: 3 },
+  { key: 'found@10', label: 'In the top 10', digits: 3 },
+  { key: 'mrr@10', label: 'MRR@10', digits: 3 },
+]
+
+function MethodTable({ metrics, columns }: { metrics: Record<string, Record<string, number>>; columns: Column[] }) {
+  const rows = Object.entries(metrics).sort(([, a], [, b]) => (b[columns[0].key] ?? 0) - (a[columns[0].key] ?? 0))
+  const best = (column: Column) => {
+    const values = rows.map(([, row]) => row[column.key]).filter((value) => value !== undefined)
+    return column.lowerIsBetter ? Math.min(...values) : Math.max(...values)
+  }
+  return (
+    <div className="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Method</th>{columns.map((column) => <th scope="col" key={column.key}>{column.label}</th>)}</tr></thead>
+        <tbody>{rows.map(([name, row]) => (
+          <tr key={name}>
+            <th scope="row">{modeNames[name] ?? name}</th>
+            {columns.map((column) => {
+              const value = row[column.key]
+              const text = value === undefined ? '–' : value.toFixed(column.digits)
+              return <td key={column.key}>{value === best(column) ? <strong>{text}</strong> : text}</td>
+            })}
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+  )
+}
 
 export function EvaluationPage() {
   const [evaluation, setEvaluation] = useState<EvaluationResponse | null>(null)
@@ -34,11 +68,7 @@ export function EvaluationPage() {
   }, [])
 
   const run = evaluation?.metrics as SavedRun | undefined
-  const rows = Object.entries(run?.metrics ?? {}).sort(([, a], [, b]) => (b['ndcg@10'] ?? 0) - (a['ndcg@10'] ?? 0))
-  const best = (column: typeof columns[number]) => {
-    const values = rows.map(([, row]) => row[column.key]).filter((value) => value !== undefined)
-    return column.lowerIsBetter ? Math.min(...values) : Math.max(...values)
-  }
+  const web = run?.web_queries
 
   return (
     <main className="wrap page">
@@ -48,22 +78,14 @@ export function EvaluationPage() {
       {evaluation && !evaluation.available && <div className="notice"><strong>No evaluation run found.</strong><p>{evaluation.message || 'Run the evaluation script first.'}</p></div>}
       {evaluation?.available && <>
         <p>Each method ran the same {run?.evaluation_query_count ?? '–'} test queries over {run?.dataset_documents?.toLocaleString() ?? '–'} documents. The best value in each column is in bold.</p>
-        <div className="table-wrap">
-          <table>
-            <thead><tr><th scope="col">Method</th>{columns.map((column) => <th scope="col" key={column.key}>{column.label}</th>)}</tr></thead>
-            <tbody>{rows.map(([name, row]) => (
-              <tr key={name}>
-                <th scope="row">{modeNames[name] ?? name}</th>
-                {columns.map((column) => {
-                  const value = row[column.key]
-                  const text = value === undefined ? '–' : value.toFixed(column.digits)
-                  return <td key={column.key}>{value === best(column) ? <strong>{text}</strong> : text}</td>
-                })}
-              </tr>
-            ))}</tbody>
-          </table>
-        </div>
+        <MethodTable metrics={run?.metrics ?? {}} columns={columns} />
         {run?.judgments && <p className="attribution">Relevance labels: {run.judgments}. Use the scores to compare methods, not as proof of real-world quality.</p>}
+        {web && <>
+          <h2>Questions about the crawled pages</h2>
+          <p>{web.query_count} more questions about MDN and Rust errors. Each has one right page, so the table shows how often that page is found.</p>
+          <MethodTable metrics={web.metrics} columns={webColumns} />
+          <p className="attribution">Labels: {web.judgments}.</p>
+        </>}
       </>}
     </main>
   )

@@ -12,7 +12,7 @@ from ..retrieval.semantic import SemanticSearcher
 from ..services.search_pipeline import SearchPipeline
 from .dataset import load_qrels, read_jsonl
 from .graph import graph_report
-from .metrics import evaluate_query_set, percentile
+from .metrics import evaluate_first_answer, evaluate_query_set, percentile
 
 
 def _make_pipeline() -> SearchPipeline:
@@ -20,6 +20,23 @@ def _make_pipeline() -> SearchPipeline:
     lexical = LexicalSearcher(index)
     semantic = SemanticSearcher.load(documents=index.documents)
     return SearchPipeline(lexical, semantic)
+
+
+def evaluate_web_queries(pipeline: SearchPipeline, modes: tuple[str, ...]) -> dict | None:
+    """Questions about the crawled MDN and Rust pages, reported apart from the main set."""
+    if not config.WEB_QUERIES_PATH.exists():
+        return None
+    queries = read_jsonl(config.WEB_QUERIES_PATH)
+    relevant = {item["query_id"]: set(item["relevant"]) for item in queries}
+    rankings = {mode: {item["query_id"]: [hit.doc_id for hit in
+                                          pipeline.search(item["query"], mode=mode, top_k=10).hits]
+                       for item in queries} for mode in modes}
+    return {
+        "query_count": len(queries),
+        "judgments": "one right page per question, chosen before running the search; not yet checked by a person",
+        "metrics": {mode: evaluate_first_answer(ranked, relevant) for mode, ranked in rankings.items()},
+        "rankings": rankings,
+    }
 
 
 def run_evaluation(*, output_path: Path | None = None,
@@ -77,6 +94,9 @@ def run_evaluation(*, output_path: Path | None = None,
             "For formal claims, independently judge a held-out query set with multiple assessors.",
         ],
     }
+    web = evaluate_web_queries(pipeline, include_modes)
+    if web:
+        report["web_queries"] = web
     output_path = output_path or config.EVAL_RESULTS_DIR / "summary.json"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8") as stream:
@@ -97,6 +117,13 @@ def run_evaluation(*, output_path: Path | None = None,
                          f"{metrics.get('recall@10', 0):.4f} | {metrics.get('f1@10', 0):.4f} | "
                          f"{metrics.get('latency_mean_ms', 0):.2f} | "
                          f"{metrics.get('latency_p95_ms', 0):.2f} |\n")
+        if web:
+            stream.write("\n## Crawled pages (MDN and Rust)\n\n")
+            stream.write(f"Queries: {web['query_count']}  \nJudgments: {web['judgments']}.\n\n")
+            stream.write("| Mode | Right page first | In the top 3 | In the top 10 | MRR@10 |\n|---|---:|---:|---:|---:|\n")
+            for mode, metrics in web["metrics"].items():
+                stream.write(f"| {mode} | {metrics['found@1']:.4f} | {metrics['found@3']:.4f} | "
+                             f"{metrics['found@10']:.4f} | {metrics['mrr@10']:.4f} |\n")
         stream.write("\n## Limitations\n\n")
         for limitation in report["limitations"]:
             stream.write(f"- {limitation}\n")

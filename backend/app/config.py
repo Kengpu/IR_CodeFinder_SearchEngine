@@ -49,6 +49,7 @@ EVAL_DIR = DATA_DIR / "evaluation"
 QRELS_PATH = EVAL_DIR / "qrels.tsv"
 EVAL_QUERIES_PATH = EVAL_DIR / "eval_queries.jsonl"
 EVAL_RESULTS_DIR = EVAL_DIR / "results"
+WEB_QUERIES_PATH = EVAL_DIR / "web_queries.jsonl"   # questions about the crawled pages
 
 # --------------------------------------------------------------------------
 # Corpus / crawler settings

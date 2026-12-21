@@ -59,6 +59,22 @@ def f1_at_k(ranked_doc_ids: Sequence[str], qrels: Mapping[str, float], k: int = 
     return 2 * precision * recall / (precision + recall) if precision + recall else 0.0
 
 
+def reciprocal_rank(ranked_doc_ids: Sequence[str], relevant: set[str]) -> float:
+    """1 for a relevant document in first place, 1/2 for second, 0 if there is none."""
+    return next((1 / rank for rank, doc_id in enumerate(ranked_doc_ids, start=1)
+                 if doc_id in relevant), 0.0)
+
+
+def evaluate_first_answer(results: Mapping[str, Sequence[str]],
+                          relevant: Mapping[str, set[str]]) -> dict[str, float]:
+    """For questions with one right page: how often, and how high, it is found."""
+    if not relevant:
+        return {}
+    ranks = [reciprocal_rank(results.get(qid, [])[:10], pages) for qid, pages in relevant.items()]
+    found = {f"found@{k}": sum(rank >= 1 / k for rank in ranks) / len(ranks) for k in (1, 3, 10)}
+    return found | {"mrr@10": sum(ranks) / len(ranks)}
+
+
 def evaluate_query_set(results: Mapping[str, Sequence[str]],
                        qrels: Mapping[str, Mapping[str, float]],
                        k_values: Sequence[int] = (5, 10)) -> dict[str, float]:

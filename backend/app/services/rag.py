@@ -5,6 +5,7 @@ number, and it has to say so when they do not contain the answer.
 """
 from __future__ import annotations
 
+import asyncio
 import re
 from dataclasses import dataclass
 
@@ -12,10 +13,11 @@ from fastapi.concurrency import run_in_threadpool
 
 from .. import config
 from .context_formatter import ContextSource, build_rag_context
-from .llm import BaseLLMClient, LLMError, LLMMessage
+from .llm import BaseLLMClient, LLMError, LLMMessage, LLMResponse
 from .search_pipeline import SearchPipeline
 
 NO_ANSWER = "NO_ANSWER"
+BUSY_RETRY_SECONDS = 1.5
 
 SYSTEM_PROMPT = f"""You help programmers fix errors, using only the numbered sources in the message.
 
@@ -58,6 +60,17 @@ def normalize_citations(text: str, source_count: int) -> tuple[str, list[int]]:
     return "".join(parts).strip(), cited
 
 
+async def _generate(client: BaseLLMClient, messages: list[LLMMessage]) -> LLMResponse:
+    """Ask once more when the provider is overloaded (503), which is usually brief."""
+    try:
+        return await client.generate(messages)
+    except LLMError as exc:
+        if "(503)" not in str(exc):
+            raise
+    await asyncio.sleep(BUSY_RETRY_SECONDS)
+    return await client.generate(messages)
+
+
 async def answer_question(pipeline: SearchPipeline, client: BaseLLMClient, question: str, *,
                           language: str | None = None,
                           technology: str | None = None) -> RagAnswer:
@@ -70,9 +83,10 @@ async def answer_question(pipeline: SearchPipeline, client: BaseLLMClient, quest
     if not context.sources:
         return RagAnswer(None, [], [], None)
 
-    response = await client.generate([
+    response = await _generate(client, [
         LLMMessage("system", SYSTEM_PROMPT),
-        LLMMessage("user", f"Sources:\n\n{context.context_text}\n\nQuestion:\n{question}"),
+        LLMMessage("user", f"Sources:\n\n{context.context_text}\n\nQuestion:\n{question}\n\n"
+                           "Answer from the sources and cite each one you use, like [1]."),
     ])
     text = response.content.strip()
     if not text:

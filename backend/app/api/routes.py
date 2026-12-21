@@ -135,8 +135,11 @@ async def answer(
     except (LLMError, httpx.HTTPError, ValueError) as exc:
         # The provider's own message can hold account details, so it stays in the log.
         logger.warning("LLM request failed: %s", exc)
-        detail = ("The AI usage limit was reached. Try again later." if "(429)" in str(exc)
-                  else "The AI could not answer right now.")
+        detail = "The AI could not answer right now."
+        if "(429)" in str(exc):
+            detail = "The AI usage limit was reached. Try again later."
+        elif "(503)" in str(exc):
+            detail = "The AI service is busy. Try again in a moment."
         raise HTTPException(status_code=502, detail=detail) from exc
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc

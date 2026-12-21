@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from unittest import mock
 
 import httpx
 from fastapi.testclient import TestClient
@@ -76,6 +77,25 @@ class AnswerEndpointTests(unittest.TestCase):
             self.assertNotIn("abc", response.text)
         self.assertEqual(self.ask(FakeLLM("")).status_code, 502)
         self.assertEqual(self.ask(FakeLLM("x"), q="  ").status_code, 422)
+
+    def test_busy_provider_is_retried_once(self):
+        class BusyLLM(FakeLLM):
+            def __init__(self, failures):
+                super().__init__("Convert it [1].")
+                self.failures, self.calls = failures, 0
+
+            async def generate(self, messages, **kwargs):
+                self.calls += 1
+                if self.calls <= self.failures:
+                    raise LLMError("gemini request failed (503): high demand")
+                return await super().generate(messages)
+
+        with mock.patch("app.services.rag.BUSY_RETRY_SECONDS", 0):
+            self.assertEqual(self.ask(BusyLLM(1)).status_code, 200)
+            busy = BusyLLM(9)
+            response = self.ask(busy)
+        self.assertEqual((response.status_code, busy.calls), (502, 2))
+        self.assertIn("busy", response.json()["detail"])
 
     def test_real_gemini_client_against_a_stub_server(self):
         seen = []

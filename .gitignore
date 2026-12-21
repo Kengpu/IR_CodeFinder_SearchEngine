@@ -1,5 +1,33 @@
-# Page cache of the web crawler (39 MB). Recreate: python -m app.crawler.web_crawler
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# --- Crawler page cache (39 MB). Recreate: python -m app.crawler.web_crawler ---
 data/raw/web/html/
 
-# Private API keys
-.env
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Note: indexes/ and embeddings/ are build outputs but are kept in git on purpose,
+# so the app runs right after cloning without rebuilding (build_index.py / build_embeddings.py).

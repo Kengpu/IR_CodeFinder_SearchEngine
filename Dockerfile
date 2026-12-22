@@ -2,7 +2,10 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    HF_HOME=/home/codefinder/.cache/huggingface
+    HF_HOME=/home/codefinder/.cache/huggingface \
+    CUDA_VISIBLE_DEVICES="" \
+    OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1
 
 WORKDIR /app
 
@@ -12,7 +15,9 @@ RUN apt-get update \
     && useradd --create-home --uid 10001 codefinder
 
 COPY backend/requirements.txt /app/backend/requirements.txt
+# Render's free service is CPU-only; install the CPU wheel before sentence-transformers.
 RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu "torch==2.16.0+cpu" \
     && pip install --no-cache-dir -r /app/backend/requirements.txt
 
 COPY backend/app /app/backend/app
